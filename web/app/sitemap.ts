@@ -2,8 +2,7 @@ export const dynamic = 'force-static';
 
 import type { MetadataRoute } from 'next';
 import { chapters, locales } from '@/lib/content';
-
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nebula.local';
+import { siteUrl } from '@/lib/site';
 
 const paths = [
   '/',
@@ -23,9 +22,10 @@ const paths = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!siteUrl) return [];
   return locales.flatMap((locale) =>
     paths.map((path) => ({
-      url: `${base}/${locale}${path}`,
+      url: `${siteUrl}/${locale}${path}`,
       lastModified: '2026-11-28',
     })),
   );

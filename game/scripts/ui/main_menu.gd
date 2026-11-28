@@ -83,7 +83,7 @@ func _build_content() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(spacer)
-	column.add_child(UITheme.mono_label("NEBULA %s · GODOT 4.7.2" % str(GameState.game_info.get("version", "0.9.0-rc1")), 12))
+	column.add_child(UITheme.mono_label("NEBULA %s · GODOT 4.7.2" % str(GameState.game_info.get("version", "0.9.2-rc1")), 12))
 
 
 func _menu_button(text_value: String, callback: Callable) -> Button:

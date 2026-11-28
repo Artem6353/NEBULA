@@ -148,7 +148,10 @@ export const tx = (value: LocalizedText | string | undefined, locale: Locale): s
 
 export const asset = (relative: string): string => {
   let value = relative.replace(/^\/+/, '');
-  if (value.startsWith('assets/locations/') && value.endsWith('.png')) {
+  if (
+    (value.startsWith('assets/locations/') || value.startsWith('assets/portraits/')) &&
+    value.endsWith('.png')
+  ) {
     value = value.replace(/\.png$/, '.webp');
   }
   return '/' + value;

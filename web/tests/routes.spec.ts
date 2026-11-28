@@ -35,7 +35,9 @@ for (const locale of ['ru', 'en'] as const) {
       await expect(page.locator('h1')).toBeVisible();
       const title = await page.title();
       expect(title.length).toBeGreaterThan(6);
-      await expect(page.locator('body > div[lang]')).toHaveAttribute('lang', locale);
+      await expect(page.locator('html')).toHaveCount(1);
+      await expect(page.locator('html')).toHaveAttribute('lang', locale);
+      await expect(page.locator('body')).toHaveCount(1);
       const brokenImages = await page.evaluate(() =>
         Array.from(document.images)
           .filter((image) => image.complete && image.naturalWidth === 0)

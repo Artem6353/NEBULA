@@ -195,7 +195,7 @@ func _build_pause() -> void:
 	menu.pressed.connect(func() -> void: menu_requested.emit())
 	column.add_child(menu)
 	column.add_child(UITheme.spacer(8))
-	var version := UITheme.mono_label("NEBULA %s · Godot 4.7.2" % str(GameState.game_info.get("version", "0.9.0-rc1")), 12)
+	var version := UITheme.mono_label("NEBULA %s · Godot 4.7.2" % str(GameState.game_info.get("version", "0.9.2-rc1")), 12)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(version)
 

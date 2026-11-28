@@ -8,8 +8,8 @@ not a deployment of the game or site.
 
 | Component | Artifact | Deployable now? |
 |---|---|---|
-| Game (Windows) | `builds/NEBULA-windows.zip` | Yes, as a downloadable local build, if the owner chooses a host |
-| Site | `web/out/` static directory | Yes, to any static host, after owner approval |
+| Game (Windows) | `builds/NEBULA-windows-0.9.2-rc1.zip` | Yes, as a downloadable local build, if the owner chooses a host |
+| Site | `web/out/` static directory | Yes, to a static host that supports the deployment contract below, after owner approval |
 | Backend | `backend/migrations/0001_init.sql` | No, staging only; no Supabase project exists |
 | Local adapter | `backend/local/server.mjs` | No, loopback development only |
 
@@ -26,14 +26,16 @@ No domain, DNS, CDN, Supabase project, email provider or store page is configure
 
 ```powershell
 $godot = "C:\Users\artem\Desktop\Godot\Godot_v4.7.2-stable_win64_console.exe"
-New-Item -ItemType Directory -Force D:\NEBULA\builds\windows | Out-Null
-& $godot --headless --path D:\NEBULA\game --export-release "Windows Desktop" D:\NEBULA\builds\windows\NEBULA.exe
+New-Item -ItemType Directory -Force D:\NEBULA\builds\windows-0.9.2 | Out-Null
+& $godot --headless --path D:\NEBULA\game --export-release "Windows Desktop" D:\NEBULA\builds\windows-0.9.2\NEBULA.exe
 ```
 
-The preset embeds the PCK. Verify:
+The preset embeds the PCK. The current executable is **119,088,776 bytes**, SHA-256
+`812053f178b817ff4afe5cc3fcd9cf5578de382ff0621d8550fd038f370ba9ec`.
+Verify:
 
 ```powershell
-& D:\NEBULA\builds\windows\NEBULA.exe --headless --quit
+& D:\NEBULA\builds\windows-0.9.2\NEBULA.exe --headless --quit
 ```
 
 Expected: exit 0. If the export is locked, close any running `NEBULA.exe`, wait a few seconds and
@@ -42,26 +44,39 @@ retry.
 ### Package
 
 ```powershell
-Compress-Archive -Path D:\NEBULA\builds\windows\NEBULA.exe -DestinationPath D:\NEBULA\builds\NEBULA-windows.zip -Force
-Get-FileHash D:\NEBULA\builds\NEBULA-windows.zip -Algorithm SHA256
+# Stage exactly these four files in builds/package-0.9.2-rc1:
+# NEBULA.exe, LICENSE.md, ASSET_ATTRIBUTION.md, README.txt
+Compress-Archive -Path D:\NEBULA\builds\package-0.9.2-rc1\* -DestinationPath D:\NEBULA\builds\NEBULA-windows-0.9.2-rc1.zip -Force
+Get-FileHash D:\NEBULA\builds\NEBULA-windows-0.9.2-rc1.zip -Algorithm SHA256
 ```
 
-Update `content/build.json` (or the generated web build metadata) with the real size/checksum,
-then run `node tools/sync-content.mjs` and rebuild the site. Never publish a checksum you did not
-just measure.
+The current ZIP is **47,789,424 bytes**, SHA-256
+`2a8352e4af1a30b1bf18ec402fe4529481d834664ea9f2315a5a5c4e93e70b72`. Update
+`web/content/build.json` with the measured size/checksum, then rebuild the site. Never publish a
+checksum you did not just measure. Do not overwrite the old `builds/NEBULA-windows.zip` or
+`builds/windows/`.
 
 ## 3. Build the site
 
 ```powershell
 cd D:\NEBULA\web
 npm ci
+$env:NEXT_PUBLIC_SITE_URL = "https://<owner-approved-host>"
 npm run build
 npx tsc --noEmit
 npx playwright test
 ```
 
-Output: `web/out/`. It is a directory of static files; serve it with any static file server that
-returns `index.html` for directory paths and a real 404 for unknown paths.
+`NEXT_PUBLIC_SITE_URL` is **required for canonical URLs, `sitemap.xml` and the `Sitemap:` line in
+`robots.txt`**. If it is unset, the site deliberately generates an empty sitemap and no sitemap
+reference; it never falls back to a fabricated domain. The build output is `web/out/` (37 static
+pages in 0.9.2-rc1).
+
+Serve `out/` with a host that returns `index.html` for directory paths, a real 404 for unknown
+paths, and the generated RSC payload files for client navigation. Next.js emits dotted filenames
+such as `index.txt` and `__next._tree.txt`; a host that strips the dot or mangles the filename will
+break prefetch/navigation. `web/tests/server.mjs` implements this mapping for local QA only; it is
+not proof that a production host supports it.
 
 Local preview:
 
@@ -75,12 +90,16 @@ bugs.
 
 ### Hosting notes (not performed)
 
-- Configure the canonical origin before building metadata/sitemap.
-- Serve HTTPS, set HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy` and
-  `Permissions-Policy` at the edge.
+- Configure the canonical origin with `NEXT_PUBLIC_SITE_URL` before building metadata/sitemap.
+- A pure static export cannot add HTTP security headers. Serve HTTPS and set HSTS, CSP,
+  `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy` at the edge or host config;
+  this repository only documents the requirement, it does not enforce it.
+- Verify the host's handling of the generated `404.html`, `.txt` RSC payloads and trailing slashes.
 - Cache hashed assets aggressively; do not cache `index.html` indefinitely.
-- The site needs no Node runtime, database or environment variables.
+- The hosted site needs no Node runtime, database or secrets; the build machine needs Node 20+.
 - The download button is intentionally disabled until a public URL exists. Do not fake it.
+- The custom `404.html` is copied over Next's generated 404 by `web/scripts/postbuild.mjs`; confirm
+  it is actually served by the host.
 
 ## 4. Run the local backend
 
@@ -134,6 +153,7 @@ executed.
 
 | Variable | Used by | Required | Notes |
 |---|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | web build | recommended | absolute public origin; unset = no sitemap/canonical fallback |
 | `PORT` | local adapter | no | default 8787 |
 | `NEBULA_LOCAL_DB` | local adapter | no | default `backend/local/data.json` |
 | `NEBULA_ADMIN_TOKEN` | local adapter | for moderation | unset = moderation disabled |

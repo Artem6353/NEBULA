@@ -4,6 +4,61 @@ All notable changes to NEBULA are recorded here. The project is a local release 
 public release or version tag exists yet. Format follows Keep a Changelog, versions follow
 semantic versioning for the build metadata.
 
+## [0.9.2-rc1] — 2026-11-28
+
+Qualification release candidate built on the verified 0.9.1 fix commit
+`880df0eecad38b9ca13c06d28a2b7a008540c3d6`. No gameplay features were added. This is **not a 1.0
+release**.
+
+### Added
+
+- `reports/NEBULA_0.9.2_*` qualification reports and the human playtest checklist.
+- Release-grade performance harness (`game/tests/perf_probe.*`) covering menu, all three chapters,
+  Echo Pulse and the journal; excluded from the shipped export.
+- Locale/document-language Playwright test and a six-width responsive audit over the sitemap.
+- Self-contained branded fallback `web/public/404.html`, copied by `web/scripts/postbuild.mjs`.
+- WebP portrait derivatives and WebP mapping in `web/lib/content.ts`: the nine portraits drop from
+  ~7.06 MB to ~0.74 MB with alpha preserved.
+
+### Changed
+
+- Version metadata and package manifests to `0.9.2-rc1`; Windows file/product version `0.9.2.0`.
+- Windows export excludes `tests/*`, so the test runner and probe are not shipped.
+- Web root layouts now emit the locale on `<html>` instead of wrapping content in a `div[lang]`;
+  `/` has its own root layout and localized routes share `app/[locale]/layout.tsx`.
+- `web/lib/site.ts` makes `NEXT_PUBLIC_SITE_URL` authoritative. Without it, sitemap is empty and
+  robots omits the sitemap URL; no `nebula.local` or other fake domain is emitted.
+- Build metadata now points at the measured 0.9.2 ZIP; deployment docs document the static-host
+  RSC/trailing-slash/404 contract and state that security headers are host-enforced, not proven
+  here.
+
+### Fixed
+
+- Duplicate `chapter-end` trigger IDs in the canonical chapter 1/2 levels and generated copies;
+  this broke the unique-trigger invariant and risked ambiguous chapter/finale activation.
+- First export accidentally included `tests/test_runner.gdc`; the preset now excludes tests.
+- 404 page had no language attribute; the postbuild fallback now has exactly one `<html lang="ru">`
+  and one `<body>`.
+
+### Verified locally
+
+- Godot suite: **179 checks / 0 failures**; backend: **20/20**; web: **79/79 Playwright tests**,
+  typecheck and production build pass; `npm audit` reports 0 vulnerabilities.
+- Windows x64 release executable **119,088,776 bytes**, SHA-256
+  `812053f178b817ff4afe5cc3fcd9cf5578de382ff0621d8550fd038f370ba9ec`; ZIP **47,789,424 bytes**,
+  SHA-256 `2a8352e4af1a30b1bf18ec402fe4529481d834664ea9f2315a5a5c4e93e70b72`.
+- Legacy 0.9.1 autosave loaded in the exported RC (chapter 2), with a `.bak` written and save
+  version 3 retained.
+- Exported release performance probe: 645–894 FPS across the sampled runs, P95 frame time 1.39 ms;
+  no frame-time breach on the target i5-8400 / GTX 1050. One 16.2 ms frame occurred during the first
+  pulse sample; it was not sub-profiled. See the performance report for caveats.
+
+### Still human-gated
+
+Full playthrough, puzzles, dialogue/journal/inventory interaction, save/recovery UI, pause/settings,
+keyboard/gamepad matrix, finale and all three endings have **not** been human-executed for 0.9.2.
+The checklist records them as NOT RUN. No clean-machine or production-host verification was done.
+
 ## [0.9.0-rc1] — 2026-11-28
 
 ### Added

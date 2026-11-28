@@ -25,7 +25,7 @@ const GOAL_KEYS := {
 
 func open(puzzle_data: Dictionary) -> void:
 	data = puzzle_data
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build()
@@ -35,11 +35,11 @@ func open(puzzle_data: Dictionary) -> void:
 func _build() -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(0.005, 0.01, 0.02, 0.86)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
 	var panel := PanelContainer.new()

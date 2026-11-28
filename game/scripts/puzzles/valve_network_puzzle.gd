@@ -24,7 +24,7 @@ func build() -> void:
 			button.pressed.connect(func() -> void: _press(index))
 			grid.add_child(button)
 			_buttons.append(button)
-	add_child(UITheme.mono_label("Each valve affects itself and its four neighbours.", 13))
+	add_child(UITheme.mono_label(Loc.t("puzzle.valve_hint"), 13))
 
 
 func _press(index: int) -> void:
@@ -56,11 +56,11 @@ func _refresh() -> void:
 	var opened := 0
 	for i in _buttons.size():
 		var is_open := bool(_state[i])
-		_buttons[i].text = "OPEN" if is_open else "SHUT"
+		_buttons[i].text = Loc.t("puzzle.open") if is_open else Loc.t("puzzle.shut")
 		_buttons[i].add_theme_color_override("font_color", UITheme.CYAN if is_open else UITheme.CORAL)
 		if is_open:
 			opened += 1
-	set_status("%d / %d rows open" % [opened, _state.size()], UITheme.CYAN if opened == _state.size() else UITheme.MUTED)
+	set_status(Loc.t("puzzle.rows_open", [opened, _state.size()]), UITheme.CYAN if opened == _state.size() else UITheme.MUTED)
 
 
 func reset_puzzle() -> void:

@@ -16,6 +16,7 @@ var _hidden_for_echo := false
 var _reveal_left := 0.0
 var _time := 0.0
 
+const ECHO_REVEAL_SECONDS := 4.0
 const ICON_FOR_KIND := {
 	"terminal": "document",
 	"artifact": "shard",
@@ -78,7 +79,7 @@ func _build_visual() -> void:
 	_visual.add_child(_glow)
 
 
-func reveal_for_echo(seconds: float = 14.0) -> void:
+func reveal_for_echo(seconds: float = ECHO_REVEAL_SECONDS) -> void:
 	_reveal_left = maxf(_reveal_left, seconds)
 	_visual.visible = true
 

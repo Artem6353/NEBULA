@@ -271,13 +271,14 @@ func _build_bounds() -> void:
 		shape.shape = box
 		body.add_child(shape)
 		root.add_child(body)
-		var front := StaticBody3D.new()
-		front.collision_layer = 1
-		front.collision_mask = 0
-		front.position = Vector3((min_x + max_x) * 0.5, 2.0, 3.4)
-		var front_shape := CollisionShape3D.new()
-		var front_box := BoxShape3D.new()
-		front_box.size = Vector3(max_x - min_x + 6.0, 4.0, 0.4)
-		front_shape.shape = front_box
-		front.add_child(front_shape)
-		root.add_child(front)
+	# One front wall closes the corridor; it used to be added twice.
+	var front := StaticBody3D.new()
+	front.collision_layer = 1
+	front.collision_mask = 0
+	front.position = Vector3((min_x + max_x) * 0.5, 2.0, 3.4)
+	var front_shape := CollisionShape3D.new()
+	var front_box := BoxShape3D.new()
+	front_box.size = Vector3(max_x - min_x + 6.0, 4.0, 0.4)
+	front_shape.shape = front_box
+	front.add_child(front_shape)
+	root.add_child(front)

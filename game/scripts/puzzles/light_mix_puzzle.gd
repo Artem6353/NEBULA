@@ -17,7 +17,7 @@ func build() -> void:
 	var swatches := HBoxContainer.new()
 	swatches.add_theme_constant_override("separation", 20)
 	swatches.add_child(_swatch_box(Loc.t("puzzle.goal"), true))
-	swatches.add_child(_swatch_box("CURRENT", false))
+	swatches.add_child(_swatch_box(Loc.t("puzzle.current"), false))
 	add_child(swatches)
 
 	for channel_value: Variant in _channels:
@@ -80,7 +80,7 @@ func _check() -> void:
 		_readouts[i].add_theme_color_override("font_color", UITheme.CYAN if delta <= _tolerance else UITheme.MUTED)
 		if delta <= _tolerance:
 			matched += 1
-	set_status("%d / 3 channels in range" % matched, UITheme.CYAN if matched == 3 else UITheme.MUTED)
+	set_status(Loc.t("puzzle.channels_in_range", [matched]), UITheme.CYAN if matched == 3 else UITheme.MUTED)
 	if matched == 3 and not done:
 		mark_solved()
 

@@ -51,11 +51,11 @@ class PipeTile:
 
 func build() -> void:
 	var header := HBoxContainer.new()
-	header.add_child(UITheme.mono_label("POWER IN", 12, UITheme.CYAN))
+	header.add_child(UITheme.mono_label(Loc.t("puzzle.power_in"), 12, UITheme.CYAN))
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
-	header.add_child(UITheme.mono_label("AIRLOCK BUS", 12, UITheme.AMBER))
+	header.add_child(UITheme.mono_label(Loc.t("puzzle.airlock_bus"), 12, UITheme.AMBER))
 	add_child(header)
 
 	_grid = GridContainer.new()
@@ -79,7 +79,7 @@ func build() -> void:
 			_tiles.append(tile)
 			index += 1
 
-	var note := UITheme.mono_label("Click a section to rotate it 90°.", 13)
+	var note := UITheme.mono_label(Loc.t("puzzle.rotate_hint"), 13)
 	add_child(note)
 
 
@@ -88,7 +88,7 @@ func reset_puzzle() -> void:
 	for tile: PipeTile in _tiles:
 		tile.rot = (int(TARGET_ROT[tile.index / 4][tile.index % 4]) + 1) % 4
 		tile.queue_redraw()
-	set_status("Power offline.", UITheme.MUTED)
+	set_status(Loc.t("puzzle.power_offline"), UITheme.MUTED)
 	_check()
 
 
@@ -102,7 +102,7 @@ func _rotate(index: int) -> void:
 	if _check():
 		mark_solved()
 	else:
-		set_status("Power offline.", UITheme.MUTED)
+		set_status(Loc.t("puzzle.power_offline"), UITheme.MUTED)
 
 
 func _connection(cell: Vector2i) -> Array:

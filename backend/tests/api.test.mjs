@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createLocalServer } from '../local/server.mjs';
@@ -55,6 +55,18 @@ test('post validation rejects short fields', async () => {
   assert.equal(response.status, 400);
   const body = await response.json();
   assert.equal(body.error.code, 'validation_failed');
+});
+
+test('non-object JSON bodies are rejected as 400, never 500', async () => {
+  for (const path of ['/api/posts', '/api/feedback', '/api/newsletter']) {
+    const response = await api(path, { method: 'POST', body: null });
+    assert.equal(response.status, 400);
+    assert.equal((await response.json()).error.code, 'invalid_json_object');
+  }
+  const arrayBody = await api('/api/posts', { method: 'POST', body: [] });
+  assert.equal(arrayBody.status, 400);
+  const health = await api('/health');
+  assert.equal(health.status, 200);
 });
 
 test('new posts stay pending until moderation', async () => {
@@ -187,6 +199,21 @@ test('oversized payloads are refused without crashing the process', async () => 
 
   const health = await api('/health');
   assert.equal(health.status, 200);
+});
+
+test('a corrupted local database starts safely and is preserved', async () => {
+  const corruptDir = mkdtempSync(join(tmpdir(), 'nebula-corrupt-api-'));
+  const dbPath = join(corruptDir, 'db.json');
+  writeFileSync(dbPath, '{ this is not json', 'utf8');
+  const created = createLocalServer({ dbPath, seed: false, allowedOrigins: 'http://localhost:3000' });
+  await new Promise((resolve) => created.server.listen(0, '127.0.0.1', resolve));
+  const { port } = created.server.address();
+  const response = await fetch(`http://127.0.0.1:${port}/health`);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).posts, 0);
+  assert.ok(readdirSync(corruptDir).some((name) => name.startsWith('db.json.corrupt-')));
+  await new Promise((resolve) => created.server.close(resolve));
+  rmSync(corruptDir, { recursive: true, force: true });
 });
 
 test('unknown routes are JSON 404', async () => {

@@ -36,7 +36,7 @@ func build() -> void:
 		button.pressed.connect(func() -> void: _choose(index))
 		row.add_child(button)
 
-	var replay := UITheme.button("Replay fragment", 220)
+	var replay := UITheme.button(Loc.t("puzzle.replay_fragment"), 220)
 	replay.pressed.connect(func() -> void: _start_playback())
 	add_child(replay)
 
@@ -56,7 +56,7 @@ func _start_playback() -> void:
 
 func _play_sequence(token: int) -> void:
 	_input_enabled = false
-	_preview.text = "watch"
+	_preview.text = Loc.t("puzzle.watch")
 	_entered.clear()
 	await get_tree().create_timer(0.6).timeout
 	for step: int in _sequence:
@@ -75,8 +75,8 @@ func _play_sequence(token: int) -> void:
 	if token != _playback or not is_inside_tree():
 		return
 	_input_enabled = true
-	_preview.text = "your turn"
-	set_status("Repeat %d symbols." % _sequence.size(), UITheme.MUTED)
+	_preview.text = Loc.t("puzzle.your_turn")
+	set_status(Loc.t("puzzle.repeat_symbols", [_sequence.size()]), UITheme.MUTED)
 
 
 func _choose(index: int) -> void:
@@ -86,7 +86,7 @@ func _choose(index: int) -> void:
 	AudioManager.play_sfx("sfx_ui", "UI", 1.0 + float(index) * 0.1)
 	var position := _entered.size() - 1
 	if int(_sequence[position]) != index:
-		fail_feedback("Fragment slipped. Watch again.")
+		fail_feedback(Loc.t("puzzle.fragment_slipped"))
 		_start_playback()
 		return
 	if _entered.size() == _sequence.size():

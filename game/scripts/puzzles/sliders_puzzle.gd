@@ -49,7 +49,7 @@ func _check() -> void:
 			_readouts[i].add_theme_color_override("font_color", UITheme.CYAN)
 		else:
 			_readouts[i].add_theme_color_override("font_color", UITheme.MUTED)
-	set_status("%d / %d bands aligned" % [aligned, _targets.size()], UITheme.CYAN if aligned == _targets.size() else UITheme.MUTED)
+	set_status(Loc.t("puzzle.bands_aligned", [aligned, _targets.size()]), UITheme.CYAN if aligned == _targets.size() else UITheme.MUTED)
 	if aligned == _targets.size():
 		mark_solved()
 

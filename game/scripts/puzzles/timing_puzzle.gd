@@ -44,7 +44,7 @@ func build() -> void:
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_counter)
 
-	_button = UITheme.button("SYNC", 240)
+	_button = UITheme.button(Loc.t("puzzle.sync"), 240)
 	_button.custom_minimum_size = Vector2(240, 64)
 	_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -69,11 +69,11 @@ func _attempt() -> void:
 	if distance <= _window / _period:
 		_hits += 1
 		AudioManager.play_sfx("sfx_pickup", "UI", 1.0 + float(_hits) * 0.1)
-		_counter.text = "%d / %d locked" % [_hits, _hits_required]
+		_counter.text = Loc.t("puzzle.locked_count", [_hits, _hits_required])
 		if _hits >= _hits_required:
 			mark_solved()
 	else:
-		fail_feedback("Phase drift.")
+		fail_feedback(Loc.t("puzzle.phase_drift"))
 		AudioManager.play_sfx("sfx_error", "UI", 0.9)
 
 
@@ -81,5 +81,5 @@ func reset_puzzle() -> void:
 	done = false
 	_hits = 0
 	_progress = 0.0
-	_counter.text = "0 / %d locked" % _hits_required
+	_counter.text = Loc.t("puzzle.locked_count", [0, _hits_required])
 	set_status("", UITheme.MUTED)

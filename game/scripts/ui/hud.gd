@@ -20,6 +20,7 @@ var _caption: Label
 var _caption_serial := 0
 var _fade: ColorRect
 var _pause_layer: Control
+var _pause_resume: Button
 var _overlay_host: Control
 var _ending_layer: Control
 var _charge_value := 0
@@ -32,7 +33,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ui_scale = float(GameState.settings.get("text_scale", 1.0))
 	_root = Control.new()
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
 
@@ -43,7 +44,7 @@ func _ready() -> void:
 	AudioManager.caption_requested.connect(_on_caption_requested)
 
 	_overlay_host = Control.new()
-	_overlay_host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay_host.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.add_child(_overlay_host)
 
@@ -54,12 +55,12 @@ func _fs(size: int) -> int:
 
 func _build_chapter_card() -> void:
 	_chapter_card = Control.new()
-	_chapter_card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_chapter_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_chapter_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_chapter_card.modulate = Color(1, 1, 1, 0)
 	_root.add_child(_chapter_card)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.offset_top = -120
 	_chapter_card.add_child(center)
 	var column := VBoxContainer.new()
@@ -142,7 +143,7 @@ func _build_hud() -> void:
 func _build_fade() -> void:
 	_fade = ColorRect.new()
 	_fade.color = Color(0.01, 0.02, 0.03, 1.0)
-	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_fade)
 	_fade.modulate.a = 1.0
@@ -150,17 +151,17 @@ func _build_fade() -> void:
 
 func _build_pause() -> void:
 	_pause_layer = Control.new()
-	_pause_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pause_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pause_layer.visible = false
 	_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	_root.add_child(_pause_layer)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.68)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pause_layer.add_child(dim)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pause_layer.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(460, 0)
@@ -180,6 +181,7 @@ func _build_pause() -> void:
 	var resume := UITheme.button(Loc.t("ui.resume"), 360)
 	resume.pressed.connect(close_pause)
 	column.add_child(resume)
+	_pause_resume = resume
 	var save := UITheme.button(Loc.t("ui.save"), 360)
 	save.pressed.connect(func() -> void: save_requested.emit())
 	column.add_child(save)
@@ -284,6 +286,8 @@ func open_pause() -> void:
 	_pause_layer.visible = true
 	get_tree().paused = true
 	set_prompt("")
+	if _pause_resume != null:
+		_pause_resume.grab_focus()
 
 
 func close_pause() -> void:
@@ -329,14 +333,14 @@ func show_ending(ending_key: String, title: String, body: String) -> void:
 	if _ending_layer:
 		_ending_layer.queue_free()
 	_ending_layer = Control.new()
-	_ending_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_ending_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_ending_layer)
 	var dim := ColorRect.new()
 	dim.color = Color(0.008, 0.016, 0.03, 0.94)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ending_layer.add_child(dim)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ending_layer.add_child(center)
 	var column := VBoxContainer.new()
 	column.custom_minimum_size = Vector2(760, 0)
@@ -356,6 +360,7 @@ func show_ending(ending_key: String, title: String, body: String) -> void:
 	var retry := UITheme.button(Loc.t("ending.restart"), 320)
 	retry.pressed.connect(func() -> void: menu_requested.emit())
 	column.add_child(retry)
+	retry.grab_focus()
 	var thanks := UITheme.mono_label(Loc.t("ending.thanks"), 14)
 	thanks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(thanks)

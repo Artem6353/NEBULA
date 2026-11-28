@@ -128,6 +128,10 @@ func _load_slot(slot: int) -> void:
 
 
 func _quit_game() -> void:
+	GameState.save_settings()
+	AudioManager.shutdown()
+	# Give the audio server one mix to release stopped playbacks before exit.
+	await get_tree().create_timer(0.2).timeout
 	get_tree().quit()
 
 
@@ -339,7 +343,7 @@ func _on_pulse(origin: Vector3, radius: float) -> void:
 		if node == null or not is_instance_valid(node):
 			continue
 		if node.global_position.distance_to(origin) <= radius:
-			node.reveal_for_echo(16.0)
+			node.reveal_for_echo(Interactable.ECHO_REVEAL_SECONDS)
 			revealed += 1
 	if revealed > 0 and hud != null:
 		hud.notify(Loc.t("hud.echo_found", [revealed]), UITheme.CYAN)

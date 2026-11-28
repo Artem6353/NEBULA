@@ -220,29 +220,97 @@ func to_dict() -> Dictionary:
 	}
 
 
-func from_dict(data: Dictionary) -> bool:
+func validate_save(data: Dictionary) -> bool:
 	if data.is_empty():
+		return false
+	var version_value: Variant = data.get("version", 0)
+	if not (version_value is int or version_value is float):
+		return false
+	if int(version_value) < 0:
+		return false
+	var saved_chapter := str(data.get("chapter_id", "chapter-1"))
+	if saved_chapter.is_empty():
+		return false
+	if not chapters.is_empty() and chapter(saved_chapter).is_empty():
+		return false
+	for key in ["solved_puzzles", "collected_artifacts", "read_logs", "visited_locations"]:
+		if not data.has(key):
+			continue
+		var list_value: Variant = data[key]
+		if not (list_value is Array):
+			return false
+		for item: Variant in list_value:
+			if not item is String:
+				return false
+	if data.has("flags") and not data["flags"] is Dictionary:
+		return false
+	if data.has("play_time"):
+		var time_value: Variant = data["play_time"]
+		if not (time_value is int or time_value is float):
+			return false
+		if not is_finite(float(time_value)) or float(time_value) < 0.0:
+			return false
+	if data.has("ending") and not data["ending"] is String:
+		return false
+	if data.has("language") and not data["language"] is String:
+		return false
+	if data.has("echo_max_charges") and not (data["echo_max_charges"] is int or data["echo_max_charges"] is float):
+		return false
+	return true
+
+
+func _string_list(value: Variant) -> Array[String]:
+	var result: Array[String] = []
+	if value is Array:
+		for item: Variant in value:
+			result.append(str(item))
+	return result
+
+
+func from_dict(data: Dictionary) -> bool:
+	if not validate_save(data):
+		push_warning("Rejected invalid save data")
 		return false
 	if int(data.get("version", 0)) > SAVE_VERSION:
 		push_warning("Save was written by a newer build; loading best-effort.")
-	chapter_id = str(data.get("chapter_id", "chapter-1"))
-	checkpoint_id = str(data.get("checkpoint_id", chapter_id))
-	solved_puzzles.assign(data.get("solved_puzzles", []))
-	collected_artifacts.assign(data.get("collected_artifacts", []))
-	read_logs.assign(data.get("read_logs", []))
-	visited_locations.assign(data.get("visited_locations", []))
-	flags = data.get("flags", {}) as Dictionary
-	play_time = float(data.get("play_time", 0.0))
-	ending = str(data.get("ending", ""))
-	echo_max_charges = int(data.get("echo_max_charges", 2))
-	var saved_language := str(data.get("language", language))
-	if LANGUAGES.has(saved_language):
-		language = saved_language
+	var next_chapter := str(data.get("chapter_id", "chapter-1"))
+	var next_checkpoint := str(data.get("checkpoint_id", next_chapter))
+	var next_solved := _string_list(data.get("solved_puzzles", []))
+	var next_artifacts := _string_list(data.get("collected_artifacts", []))
+	var next_logs := _string_list(data.get("read_logs", []))
+	var next_locations := _string_list(data.get("visited_locations", []))
+	var next_flags := (data.get("flags", {}) as Dictionary).duplicate(true)
+	var next_play_time := float(data.get("play_time", 0.0))
+	var next_ending := str(data.get("ending", ""))
+	var next_charges := clampi(int(data.get("echo_max_charges", 2)), 1, 2)
+	var next_language := str(data.get("language", language))
+	# Commit only after every field has passed validation.
+	chapter_id = next_chapter
+	checkpoint_id = next_checkpoint
+	solved_puzzles.assign(next_solved)
+	collected_artifacts.assign(next_artifacts)
+	read_logs.assign(next_logs)
+	visited_locations.assign(next_locations)
+	flags = next_flags
+	play_time = next_play_time
+	ending = next_ending
+	echo_max_charges = next_charges
+	if LANGUAGES.has(next_language):
+		language = next_language
 	return true
 
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
+	if FileAccess.file_exists(SETTINGS_PATH):
+		var load_error := config.load(SETTINGS_PATH)
+		if load_error != OK:
+			# Keep a copy of an unreadable settings file instead of replacing it silently.
+			push_warning("Could not read settings; preserving a copy: %d" % load_error)
+			var backup := FileAccess.open(SETTINGS_PATH + ".corrupt", FileAccess.WRITE)
+			if backup != null:
+				backup.store_buffer(FileAccess.get_file_as_bytes(SETTINGS_PATH))
+				backup.close()
 	for key: String in settings.keys():
 		config.set_value("settings", key, settings[key])
 	config.set_value("settings", "language", language)

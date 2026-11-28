@@ -23,6 +23,14 @@ const types = {
 createServer((request, response) => {
   const url = new URL(request.url ?? '/', 'http://localhost');
   let pathname = decodeURIComponent(url.pathname);
+  // Next static export emits RSC payloads in dotted directories such as
+  // /ru/__next.$d$locale.__PAGE__.txt; map them to the exported file tree.
+  const rsc = pathname.match(/^(.*\/__next\.\$d\$[^/.]+)\.(.+)$/);
+  if (rsc) {
+    const parts = rsc[2].split('.');
+    const extension = parts.pop();
+    pathname = `${rsc[1]}/${parts.join('/')}.${extension}`;
+  }
   if (!extname(pathname) && !pathname.endsWith('/')) {
     response.writeHead(301, { location: pathname + '/' });
     response.end();

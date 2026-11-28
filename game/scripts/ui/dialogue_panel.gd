@@ -15,12 +15,12 @@ var _options: Array = []
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.55)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
 	var bottom := VBoxContainer.new()
@@ -76,12 +76,17 @@ func _render() -> void:
 	_continue.visible = _options.is_empty() and _index == _lines.size() - 1
 	_continue.text = Loc.t("dialogue.end") if _continue.visible else Loc.t("dialogue.continue")
 	if _index == _lines.size() - 1 and not _options.is_empty():
+		var first_option: Button = null
 		for i in _options.size():
 			var option: Dictionary = _options[i]
 			var button := UITheme.button(str(option.get("label", "")), 520)
 			var index := i
 			button.pressed.connect(func() -> void: _choose(index))
 			_choices.add_child(button)
+			if first_option == null:
+				first_option = button
+		if first_option != null:
+			first_option.grab_focus()
 
 
 func _advance() -> void:

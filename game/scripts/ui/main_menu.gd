@@ -12,7 +12,7 @@ var _first_button: Button
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_background()
@@ -24,7 +24,7 @@ func _ready() -> void:
 func _build_background() -> void:
 	var background := ColorRect.new()
 	background.color = Color("#05080f")
-	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	var art_path := "res://assets/textures/locations/observation-deck.png"
 	if ResourceLoader.exists(art_path):
@@ -32,12 +32,12 @@ func _build_background() -> void:
 		texture.texture = load(art_path)
 		texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		texture.set_anchors_preset(Control.PRESET_FULL_RECT)
+		texture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		texture.modulate = Color(1, 1, 1, 0.6)
 		add_child(texture)
 	var scrim := ColorRect.new()
 	scrim.color = Color(0.01, 0.02, 0.04, 0.55)
-	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(scrim)
 	var left_scrim := ColorRect.new()
 	left_scrim.color = Color(0.01, 0.02, 0.04, 0.72)
@@ -48,7 +48,7 @@ func _build_background() -> void:
 
 func _build_content() -> void:
 	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 96)
 	margin.add_theme_constant_override("margin_top", 90)
 	margin.add_theme_constant_override("margin_bottom", 70)
@@ -57,7 +57,7 @@ func _build_content() -> void:
 	column.add_theme_constant_override("separation", 8)
 	column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	margin.add_child(column)
-	column.add_child(UITheme.mono_label("ORBITAL RESEARCH STATION · 2187", 14, UITheme.AMBER))
+	column.add_child(UITheme.mono_label(Loc.t("menu.station"), 14, UITheme.AMBER))
 	column.add_child(UITheme.label("NEBULA", 104, UITheme.PAPER))
 	column.add_child(UITheme.label(Loc.t("menu.subtitle").to_upper(), 22, UITheme.CYAN))
 	var tagline := UITheme.label(Loc.t("menu.tagline"), 17, UITheme.MUTED)
@@ -103,15 +103,15 @@ func _open_overlay() -> Control:
 	if _overlay and is_instance_valid(_overlay):
 		_overlay.queue_free()
 	_overlay = Control.new()
-	_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_overlay)
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.74)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.add_child(dim)
 	var center := CenterContainer.new()
 	center.name = "Center"
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_overlay.add_child(center)
 	return _overlay
 
@@ -141,7 +141,7 @@ func open_load_panel() -> void:
 		var info := SaveManager.slot_info(slot)
 		var label := Loc.t("menu.empty_slot")
 		if not info.is_empty():
-			label = "%s · %s · %d min" % [Loc.t("menu.slot", [slot + 1]), str(info.get("chapter", "")), int(float(info.get("play_time", 0.0)) / 60.0)]
+			label = "%s · %s · %s" % [Loc.t("menu.slot", [slot + 1]), str(info.get("chapter", "")), Loc.t("menu.minutes", [int(float(info.get("play_time", 0.0)) / 60.0)])]
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		var load_button := UITheme.button(label, 560)
@@ -150,8 +150,9 @@ func open_load_panel() -> void:
 		load_button.pressed.connect(func() -> void: _load_slot(slot_index))
 		row.add_child(load_button)
 		if not info.is_empty():
-			var delete_button := UITheme.button("X", 60)
+			var delete_button := UITheme.button("×", 60)
 			delete_button.custom_minimum_size = Vector2(60, 46)
+			delete_button.tooltip_text = Loc.t("ui.delete")
 			var slot_to_delete := slot
 			delete_button.pressed.connect(func() -> void: _delete_slot(slot_to_delete))
 			row.add_child(delete_button)
@@ -169,8 +170,18 @@ func _load_slot(slot: int) -> void:
 
 
 func _delete_slot(slot: int) -> void:
-	SaveManager.delete_slot(slot)
-	open_load_panel()
+	var dialog := ConfirmationDialog.new()
+	dialog.title = Loc.t("ui.delete")
+	dialog.dialog_text = Loc.t("menu.delete_confirm", [Loc.t("menu.slot", [slot + 1])])
+	dialog.ok_button_text = Loc.t("ui.delete")
+	dialog.cancel_button_text = Loc.t("ui.cancel")
+	dialog.confirmed.connect(func() -> void:
+		SaveManager.delete_slot(slot)
+		open_load_panel())
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
 
 
 func _close_overlay() -> void:
@@ -200,11 +211,11 @@ func _open_credits() -> void:
 	column.add_theme_constant_override("separation", 8)
 	margin.add_child(column)
 	column.add_child(UITheme.label("NEBULA — " + Loc.t("menu.subtitle"), 24, UITheme.CYAN))
-	column.add_child(UITheme.label("Design, code and art: NEBULA studio", 16))
-	column.add_child(UITheme.label("Engine: Godot 4.7.2 · Art: GIMP 3.2 + Blender 5.3", 16))
-	column.add_child(UITheme.label("Audio: procedural, generated for this project", 16))
+	column.add_child(UITheme.label(Loc.t("credits.design"), 16))
+	column.add_child(UITheme.label(Loc.t("credits.engine"), 16))
+	column.add_child(UITheme.label(Loc.t("credits.audio"), 16))
 	column.add_child(UITheme.spacer(12))
-	column.add_child(UITheme.mono_label("All characters, station and events are fictional.", 13))
+	column.add_child(UITheme.mono_label(Loc.t("credits.disclaimer"), 13))
 	column.add_child(UITheme.spacer(12))
 	var back := UITheme.button(Loc.t("ui.back"), 200)
 	back.pressed.connect(func() -> void: _close_overlay())

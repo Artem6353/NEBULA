@@ -5,7 +5,7 @@
 // ../migrations is the production source of truth.
 
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID, timingSafeEqual, createHash } from 'node:crypto';
@@ -21,9 +21,30 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+function emptyState() {
+  return { posts: [], reports: [], feedback: [], newsletter: [] };
+}
+
+function readStateFile(filePath, label) {
+  try {
+    return JSON.parse(readFileSync(filePath, 'utf8'));
+  } catch (error) {
+    // Never let a damaged local database prevent startup. Preserve the file
+    // before the first successful write can replace it.
+    console.error(`local-api: cannot parse ${label} ${filePath}: ${error.message}`);
+    try {
+      copyFileSync(filePath, `${filePath}.corrupt-${Date.now()}`);
+    } catch (copyError) {
+      console.error(`local-api: could not preserve damaged ${label}: ${copyError.message}`);
+    }
+    return null;
+  }
+}
+
 function loadState(dbPath, useSeed) {
   if (existsSync(dbPath)) {
-    const parsed = JSON.parse(readFileSync(dbPath, 'utf8'));
+    const parsed = readStateFile(dbPath, 'database');
+    if (parsed === null) return emptyState();
     return {
       posts: Array.isArray(parsed.posts) ? parsed.posts : [],
       reports: Array.isArray(parsed.reports) ? parsed.reports : [],
@@ -34,7 +55,8 @@ function loadState(dbPath, useSeed) {
   if (useSeed) {
     const seedPath = join(HERE, 'seed.json');
     if (existsSync(seedPath)) {
-      const parsed = JSON.parse(readFileSync(seedPath, 'utf8'));
+      const parsed = readStateFile(seedPath, 'seed');
+      if (parsed === null) return emptyState();
       return {
         posts: Array.isArray(parsed.posts) ? parsed.posts : [],
         reports: [],
@@ -43,7 +65,7 @@ function loadState(dbPath, useSeed) {
       };
     }
   }
-  return { posts: [], reports: [], feedback: [], newsletter: [] };
+  return emptyState();
 }
 
 function clean(value, { min = 1, max = 4000 } = {}) {
@@ -115,6 +137,14 @@ function readJson(req) {
   });
 }
 
+async function readObject(req) {
+  const input = await readJson(req);
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+    throw Object.assign(new Error('a JSON object is required'), { status: 400, code: 'invalid_json_object' });
+  }
+  return input;
+}
+
 export function createLocalServer(options = {}) {
   const dbPath = options.dbPath ?? process.env.NEBULA_LOCAL_DB ?? join(HERE, 'data.json');
   const adminToken = options.adminToken ?? process.env.NEBULA_ADMIN_TOKEN ?? '';
@@ -137,6 +167,10 @@ export function createLocalServer(options = {}) {
 
   function limited(ip) {
     const now = Date.now();
+    // Drop expired buckets so a long-lived dev server does not grow forever.
+    for (const [key, value] of hits) {
+      if (now - value.start > RATE_WINDOW_MS) hits.delete(key);
+    }
     const current = hits.get(ip);
     if (!current || now - current.start > RATE_WINDOW_MS) {
       hits.set(ip, { start: now, count: 1 });
@@ -244,7 +278,7 @@ export function createLocalServer(options = {}) {
     if (path === '/api/posts' && req.method === 'POST') {
       let input;
       try {
-        input = await readJson(req);
+        input = await readObject(req);
       } catch (error) {
         fail(res, error.status ?? 400, error.code ?? 'invalid_request', error.message);
         return;
@@ -275,7 +309,7 @@ export function createLocalServer(options = {}) {
     if (path === '/api/reports' && req.method === 'POST') {
       let input;
       try {
-        input = await readJson(req);
+        input = await readObject(req);
       } catch (error) {
         fail(res, error.status ?? 400, error.code ?? 'invalid_request', error.message);
         return;
@@ -302,7 +336,7 @@ export function createLocalServer(options = {}) {
     if (path === '/api/feedback' && req.method === 'POST') {
       let input;
       try {
-        input = await readJson(req);
+        input = await readObject(req);
       } catch (error) {
         fail(res, error.status ?? 400, error.code ?? 'invalid_request', error.message);
         return;
@@ -326,7 +360,7 @@ export function createLocalServer(options = {}) {
     if (path === '/api/newsletter' && req.method === 'POST') {
       let input;
       try {
-        input = await readJson(req);
+        input = await readObject(req);
       } catch (error) {
         fail(res, error.status ?? 400, error.code ?? 'invalid_request', error.message);
         return;
@@ -361,7 +395,7 @@ export function createLocalServer(options = {}) {
       if (!requireAdmin(req, res)) return;
       let input;
       try {
-        input = await readJson(req);
+        input = await readObject(req);
       } catch (error) {
         fail(res, error.status ?? 400, error.code ?? 'invalid_request', error.message);
         return;

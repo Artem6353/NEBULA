@@ -62,6 +62,8 @@ func _stream(sound: String) -> AudioStream:
 
 
 func play_sfx(sound: String, bus: String = "SFX", pitch: float = 1.0) -> void:
+	if _sfx_pool.is_empty():
+		return
 	var stream := _stream(sound)
 	if stream == null:
 		return
@@ -76,6 +78,8 @@ func play_sfx(sound: String, bus: String = "SFX", pitch: float = 1.0) -> void:
 
 
 func play_ambience(sound: String) -> void:
+	if _ambience == null:
+		return
 	if sound == _current_ambience and _ambience.playing:
 		return
 	var stream := _stream(sound)
@@ -93,4 +97,28 @@ func play_ambience(sound: String) -> void:
 
 func stop_ambience() -> void:
 	_current_ambience = ""
-	_ambience.stop()
+	if _ambience != null:
+		_ambience.stop()
+
+
+## Release active playbacks and stream references before the engine shuts down.
+func shutdown() -> void:
+	if _ambience != null:
+		_ambience.stop()
+		_ambience.stream = null
+		_ambience.free()
+		_ambience = null
+	var players := _sfx_pool.duplicate()
+	_sfx_pool.clear()
+	for player: AudioStreamPlayer in players:
+		if player != null:
+			player.stop()
+			player.stream = null
+			player.free()
+	_streams.clear()
+	_current_ambience = ""
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		shutdown()

@@ -57,7 +57,7 @@ func build() -> void:
 		row.add_child(readout)
 		add_child(row)
 
-	add_child(UITheme.mono_label("0 / %d steps = axis marker at the top." % _steps, 13))
+	add_child(UITheme.mono_label(Loc.t("puzzle.ring_hint", [_steps]), 13))
 
 
 func _rotate(index: int, delta: int) -> void:
@@ -77,7 +77,7 @@ func _check() -> void:
 	for i in _values.size():
 		if _values[i] == _targets[i]:
 			aligned += 1
-	set_status("%d / %d rings aligned" % [aligned, _values.size()], UITheme.CYAN if aligned == _values.size() else UITheme.MUTED)
+	set_status(Loc.t("puzzle.rings_aligned", [aligned, _values.size()]), UITheme.CYAN if aligned == _values.size() else UITheme.MUTED)
 	if aligned == _values.size():
 		mark_solved()
 

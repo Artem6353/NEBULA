@@ -5,22 +5,23 @@ extends Control
 signal closed
 
 var _list: VBoxContainer
+var _artifact_list: VBoxContainer
 var _detail_title: Label
 var _detail_body: RichTextLabel
 var _tabs: TabContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.72)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
 	var panel := PanelContainer.new()
@@ -68,10 +69,10 @@ func _ready() -> void:
 	var art_scroll := ScrollContainer.new()
 	art_scroll.name = "Artifacts"
 	art_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var art_list := VBoxContainer.new()
-	art_list.name = "ArtifactList"
-	art_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	art_scroll.add_child(art_list)
+	_artifact_list = VBoxContainer.new()
+	_artifact_list.name = "ArtifactList"
+	_artifact_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	art_scroll.add_child(_artifact_list)
 	_tabs.add_child(art_scroll)
 	_tabs.set_tab_title(0, Loc.t("journal.logs"))
 	_tabs.set_tab_title(1, Loc.t("journal.artifacts"))
@@ -103,13 +104,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _rebuild_list() -> void:
-	if _list == null:
+	if _list == null or _artifact_list == null:
 		return
 	for child in _list.get_children():
+		_list.remove_child(child)
 		child.queue_free()
-	var artifact_list := _tabs.get_node("Artifacts/ArtifactList") as VBoxContainer
-	for child in artifact_list.get_children():
+	for child in _artifact_list.get_children():
+		_artifact_list.remove_child(child)
 		child.queue_free()
+	var artifact_list := _artifact_list
 
 	var is_logs := _tabs.current_tab == 0
 	if is_logs:

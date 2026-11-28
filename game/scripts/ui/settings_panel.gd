@@ -21,16 +21,16 @@ var _status: Label
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var dim := ColorRect.new()
 	dim.color = Color(0, 0, 0, 0.72)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
 	var panel := PanelContainer.new()
@@ -160,7 +160,7 @@ func _build_controls() -> Control:
 
 	for action: String in ACTIONS.keys():
 		var row := HBoxContainer.new()
-		var name_label := UITheme.label(str(ACTIONS[action]), 18)
+		var name_label := UITheme.label(Loc.t("controls." + action), 18)
 		name_label.custom_minimum_size = Vector2(260, 0)
 		row.add_child(name_label)
 		var button := UITheme.button(_binding_text(action), 260)
@@ -241,56 +241,93 @@ func _apply_binding(action: String, key: Key) -> void:
 	_save_bindings()
 	_refresh_bindings()
 	if _status:
-		_status.text = "%s → %s" % [ACTIONS.get(action, action), OS.get_keycode_string(key)]
+		_status.text = "%s → %s" % [Loc.t("controls." + action), OS.get_keycode_string(key)]
 
 
-func _apply_joy_binding(action: String, button_index: int) -> void:
+static func replace_joypad_binding(action: String, button_index: int) -> void:
+	var kept: Array[InputEvent] = []
+	for event: InputEvent in InputMap.action_get_events(action):
+		if not (event is InputEventJoypadButton):
+			kept.append(event)
+	InputMap.action_erase_events(action)
+	for event: InputEvent in kept:
+		InputMap.action_add_event(action, event)
 	var new_event := InputEventJoypadButton.new()
 	new_event.button_index = button_index
 	InputMap.action_add_event(action, new_event)
+
+
+func _apply_joy_binding(action: String, button_index: int) -> void:
+	replace_joypad_binding(action, button_index)
 	_save_bindings()
 	_refresh_bindings()
 
 
 func _save_bindings() -> void:
 	var config := ConfigFile.new()
-	config.load(GameState.SETTINGS_PATH)
+	if FileAccess.file_exists(GameState.SETTINGS_PATH):
+		var load_error := config.load(GameState.SETTINGS_PATH)
+		if load_error != OK:
+			push_warning("Could not read settings for bindings: %d" % load_error)
+			return
 	for action: String in ACTIONS.keys():
 		for event: InputEvent in InputMap.action_get_events(action):
 			if event is InputEventKey:
 				config.set_value("bindings", action, int((event as InputEventKey).physical_keycode))
 				break
-	config.save(GameState.SETTINGS_PATH)
+		for event: InputEvent in InputMap.action_get_events(action):
+			if event is InputEventJoypadButton:
+				config.set_value("joy_bindings", action, int((event as InputEventJoypadButton).button_index))
+				break
+	var err := config.save(GameState.SETTINGS_PATH)
+	if err != OK:
+		push_warning("Could not save bindings: %d" % err)
 
 
 static func apply_saved_bindings() -> void:
 	var config := ConfigFile.new()
 	if config.load(GameState.SETTINGS_PATH) != OK:
 		return
-	for action: String in config.get_section_keys("bindings"):
-		if not InputMap.has_action(action):
-			continue
-		var key := int(config.get_value("bindings", action, 0))
-		if key == 0:
-			continue
-		var kept: Array[InputEvent] = []
-		for event: InputEvent in InputMap.action_get_events(action):
-			if not (event is InputEventKey):
-				kept.append(event)
-		InputMap.action_erase_events(action)
-		for event: InputEvent in kept:
-			InputMap.action_add_event(action, event)
-		var new_event := InputEventKey.new()
-		new_event.physical_keycode = key as Key
-		InputMap.action_add_event(action, new_event)
+	if config.has_section("bindings"):
+		for action: String in config.get_section_keys("bindings"):
+			if not InputMap.has_action(action):
+				continue
+			var key := int(config.get_value("bindings", action, 0))
+			if key == 0:
+				continue
+			var kept: Array[InputEvent] = []
+			for event: InputEvent in InputMap.action_get_events(action):
+				if not (event is InputEventKey):
+					kept.append(event)
+			InputMap.action_erase_events(action)
+			for event: InputEvent in kept:
+				InputMap.action_add_event(action, event)
+			var new_event := InputEventKey.new()
+			new_event.physical_keycode = key as Key
+			InputMap.action_add_event(action, new_event)
+	if config.has_section("joy_bindings"):
+		for action: String in config.get_section_keys("joy_bindings"):
+			if not InputMap.has_action(action):
+				continue
+			var button_index := int(config.get_value("joy_bindings", action, -1))
+			if button_index < 0:
+				continue
+			replace_joypad_binding(action, button_index)
 
 
 func _reset_bindings() -> void:
+	InputMap.load_from_project_settings()
 	var config := ConfigFile.new()
-	config.load(GameState.SETTINGS_PATH)
+	if FileAccess.file_exists(GameState.SETTINGS_PATH):
+		if config.load(GameState.SETTINGS_PATH) != OK:
+			push_warning("Could not read settings for a binding reset")
+			return
 	if config.has_section("bindings"):
 		config.erase_section("bindings")
-		config.save(GameState.SETTINGS_PATH)
+	if config.has_section("joy_bindings"):
+		config.erase_section("joy_bindings")
+	config.save(GameState.SETTINGS_PATH)
+	_refresh_bindings()
 	if _status:
 		_status.text = Loc.t("settings.reset_bindings")
 

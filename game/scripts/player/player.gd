@@ -11,7 +11,10 @@ const ACCEL := 46.0
 const AIR_ACCEL := 20.0
 const JUMP_VELOCITY := 9.4
 const GRAVITY := 26.0
-const PIXEL_SIZE := 0.027
+const PIXEL_SIZE := 0.007
+## The lowest opaque foot row is 251/256; placing it on the capsule foot keeps
+## every idle/walk frame at or above the floor instead of letting a toe clip.
+const SPRITE_Y := 0.961
 const PULSE_RADIUS := 13.0
 
 const ANIMS := {
@@ -60,7 +63,7 @@ func _build_body() -> void:
 	_sprite = Sprite3D.new()
 	_sprite.pixel_size = PIXEL_SIZE
 	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	_sprite.position = Vector3(0, 0.92, 0.05)
+	_sprite.position = Vector3(0, SPRITE_Y, 0.05)
 	_sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	add_child(_sprite)
 

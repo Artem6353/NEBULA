@@ -43,7 +43,8 @@ func _build() -> void:
 	add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(980, 700)
+	# 700 clipped the goal line; let the content define the height and keep room.
+	panel.custom_minimum_size = Vector2(980, 760)
 	center.add_child(panel)
 	var margin := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:
@@ -56,16 +57,17 @@ func _build() -> void:
 
 	var kicker := UITheme.mono_label(str(data.get("mechanic", "system")).to_upper() + " · " + str(data.get("id", "")).to_upper(), 12, UITheme.AMBER)
 	column.add_child(kicker)
-	var title := UITheme.label(GameState.text(data.get("title", {})), 30, UITheme.CYAN)
+	var title := UITheme.label(GameState.text(data.get("title", {})), 32, UITheme.CYAN)
 	column.add_child(title)
-	var brief := UITheme.label(GameState.text(data.get("brief", {})), 17, UITheme.PAPER)
+	var brief := UITheme.label(GameState.text(data.get("brief", {})), 18, UITheme.PAPER)
 	brief.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	brief.custom_minimum_size = Vector2(900, 0)
 	column.add_child(brief)
 	var mechanic_key := str(data.get("mechanic", ""))
 	var goal_key := str(GOAL_KEYS.get(mechanic_key, "puzzle.goal"))
-	var goal := UITheme.mono_label(Loc.t("puzzle.goal").to_upper() + ": " + Loc.t(goal_key), 14, UITheme.MUTED)
+	var goal := UITheme.mono_label(Loc.t("puzzle.goal").to_upper() + ": " + Loc.t(goal_key), 16, UITheme.PAPER)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	goal.custom_minimum_size = Vector2(900, 24)
 	column.add_child(goal)
 
 	_content = PanelContainer.new()
@@ -76,6 +78,9 @@ func _build() -> void:
 
 	_hint_label = UITheme.label(GameState.text(data.get("hint", {})), 15, UITheme.AMBER)
 	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Autowrap without a width reports a one-character column (1672 px tall) and
+	# compresses the header before the hint is ever shown.
+	_hint_label.custom_minimum_size = Vector2(900, 0)
 	_hint_label.visible = false
 	column.add_child(_hint_label)
 
@@ -107,6 +112,7 @@ func _spawn() -> void:
 	_content.add_child(puzzle)
 	puzzle.setup(data)
 	puzzle.solved.connect(_on_solved)
+	puzzle.focus_first()
 
 
 func _on_solved() -> void:

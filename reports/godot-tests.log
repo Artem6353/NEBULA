@@ -63,9 +63,12 @@ PASS  rotate-grid reports solved
 PASS  sequence-entry accepts the correct code
 PASS  sliders solve when bands align
 PASS  light-mix solves at target spectrum
+PASS  light-mix channel headers do not duplicate labels
 PASS  valve-network has a solvable configuration
 PASS  sequence-match accepts the sequence
 PASS  rotate-rings aligns to targets
+PASS  timing puzzle advances from frame delta, not wall clock
+PASS  timing puzzle reset rewinds the phase
 PASS  timing puzzle accepts three centred hits
 PASS  chapter-1 JSON loads
 PASS  chapter-1 has horizontal extent
@@ -104,7 +107,30 @@ PASS  gameplay: HUD created
 PASS  gameplay: interactables registered
 PASS  gameplay: doors registered
 PASS  gameplay: chapter state set
+PASS  physics: new game spawns grounded
 PASS  gameplay: player moves under move_right input
+PASS  physics: sprite feet align with the capsule foot
+PASS  physics: character sprite is scaled to capsule height
+PASS  physics: no sprite animation frame sinks below the floor
+PASS  physics: walking and jumping never drop below the floor
+PASS  physics: player lands after jump input
+PASS  physics: floor holds at seam -12.01
+PASS  physics: floor holds at seam 0.00
+PASS  physics: floor holds at seam 11.99
+PASS  pause: chapter intro cannot fade in behind the dimmer
+PASS  pause: opens and pauses the tree
+PASS  pause: empty overlay host does not eat pointer input
+PASS  pause: Resume button resumes the game
+PASS  pause: Escape from settings keeps the game paused
+PASS  pause: Escape closes the settings overlay first
+PASS  pause: focus returns to Settings after closing it
+PASS  puzzle UI: goal line has enough height to render
+PASS  puzzle UI: panel is at least its combined minimum height
+PASS  puzzle UI: panel fits the logical viewport
+PASS  puzzle UI: rotate-grid tile can take keyboard focus
+PASS  puzzle UI: focused rotate-grid tile responds to Enter
+PASS  puzzle UI: arrow keys move focus across rotate-grid tiles
+PASS  puzzle UI: focused tile responds to gamepad accept
 PASS  gameplay: terminal exists
 PASS  gameplay: terminal opens dialogue
 PASS  gameplay: terminal records log
@@ -120,6 +146,7 @@ PASS  gameplay: journal renders a collected artifact
 PASS  gameplay: journal rebuild replaces its list
 PASS  gameplay: chapter-1 active
 PASS  gameplay: chapter-1 scene wired
+PASS  physics: chapter-1 player is grounded (y=-0.10 floor=true)
 PASS  gameplay: power-routing puzzle host opens
 PASS  gameplay: power-routing puzzle host fills the viewport
 PASS  gameplay: power-routing mechanic instantiated
@@ -139,6 +166,7 @@ PASS  gameplay: chapter-1 has a transition trigger
 PASS  gameplay: chapter-1 transitions forward
 PASS  gameplay: chapter-2 active
 PASS  gameplay: chapter-2 scene wired
+PASS  physics: chapter-2 player is grounded (y=-0.10 floor=true)
 PASS  gameplay: light-spectrum puzzle host opens
 PASS  gameplay: light-spectrum puzzle host fills the viewport
 PASS  gameplay: light-spectrum mechanic instantiated
@@ -159,6 +187,7 @@ PASS  gameplay: chapter-2 has a transition trigger
 PASS  gameplay: chapter-2 transitions forward
 PASS  gameplay: chapter-3 active
 PASS  gameplay: chapter-3 scene wired
+PASS  physics: chapter-3 player is grounded (y=-0.10 floor=true)
 PASS  gameplay: array-alignment puzzle host opens
 PASS  gameplay: array-alignment puzzle host fills the viewport
 PASS  gameplay: array-alignment mechanic instantiated
@@ -180,17 +209,17 @@ PASS  gameplay: ending autosaved
 PASS  gameplay: ending 1 selectable
 PASS  gameplay: ending 2 selectable
 
-TESTS: 179 checks, 0 failures
+TESTS: 208 checks, 0 failures
 RESULT: PASS
 WARNING: Recovered save from backup: user://nebula_test_saves/slot_0.json.bak
    at: push_warning (core/variant/variant_utility.cpp:1033)
    GDScript backtrace (most recent call first):
        [0] load_game (res://autoload/save_manager.gd:125)
-       [1] _test_save_failures (res://tests/test_runner.gd:267)
+       [1] _test_save_failures (res://tests/test_runner.gd:475)
        [2] _ready (res://tests/test_runner.gd:26)
 WARNING: Recovered save from backup: user://nebula_test_saves/slot_0.json.bak
    at: push_warning (core/variant/variant_utility.cpp:1033)
    GDScript backtrace (most recent call first):
        [0] load_game (res://autoload/save_manager.gd:125)
-       [1] _test_save_failures (res://tests/test_runner.gd:276)
+       [1] _test_save_failures (res://tests/test_runner.gd:484)
        [2] _ready (res://tests/test_runner.gd:26)

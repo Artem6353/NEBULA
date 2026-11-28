@@ -1,0 +1,238 @@
+{
+  "pause": {
+    "chapter_card_alpha": 0.0,
+    "journal_after_escape": 0,
+    "journal_overlay": 1,
+    "overlay_mouse_filter": 2,
+    "pause_screenshot": "probe093-pause.png",
+    "pause_visible": true,
+    "pause_visible_after_escape_journal": true,
+    "pause_visible_after_escape_settings": true,
+    "paused": true,
+    "paused_after_escape_settings": true,
+    "settings_after_escape": 0,
+    "settings_overlay": 1,
+    "tree_paused_with_journal": true
+  },
+  "player": {
+    "capsule_bottom_local": 0.0999999642372131,
+    "capsule_bottom_world": 0.000824451446533203,
+    "on_floor": true,
+    "pixel_size": 0.00700000021606684,
+    "position": [
+      -36.0,
+      -0.0991755127906799,
+      0.0
+    ],
+    "sprite_foot_px": 247,
+    "sprite_foot_world": 0.0288244867697358,
+    "sprite_frame": [
+      3,
+      4,
+      1
+    ],
+    "sprite_pos_y": 0.961000025272369,
+    "texture_size": [
+      768,
+      256
+    ]
+  },
+  "puzzles": [
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Проведите питание от источника к шине шлюза",
+      "id": "power-routing",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Введите четырёхзначный код шлюза",
+      "id": "airlock-code",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Совместите все три полосы с записанным эхом",
+      "id": "echo-calibration",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Повторите рецепт света с карты роста",
+      "id": "light-spectrum",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Откройте все грядки одновременно",
+      "id": "irrigation-flow",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Повторите узор памяти",
+      "id": "memory-weave",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Выровняйте все три кольца решётки",
+      "id": "array-alignment",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    },
+    {
+      "goal": [
+        500.0,
+        316.0,
+        920.0,
+        24.0
+      ],
+      "goal_min": [
+        900.0,
+        24.0
+      ],
+      "goal_text": "ЦЕЛЬ: Удержите резонанс на трёх импульсах",
+      "id": "resonance-sync",
+      "panel": [
+        458.0,
+        160.0,
+        1004.0,
+        760.0
+      ],
+      "panel_min": [
+        1004.0,
+        760.0
+      ]
+    }
+  ],
+  "viewport": [
+    1366,
+    768
+  ]
+}

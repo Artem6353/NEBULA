@@ -6,6 +6,7 @@ var _hits_required := 3
 var _period := 1.7
 var _window := 0.26
 var _progress := 0.0
+var _elapsed := 0.0
 var _hits := 0
 var _bar: Control
 var _counter: Label
@@ -57,7 +58,8 @@ func build() -> void:
 func _process(delta: float) -> void:
 	if done or _bar == null:
 		return
-	_progress = 1.0 - absf(fmod(Time.get_ticks_msec() / 1000.0, _period) / _period * 2.0 - 1.0)
+	_elapsed = fmod(_elapsed + delta, _period)
+	_progress = 1.0 - absf(_elapsed / _period * 2.0 - 1.0)
 	(_bar as TimingBar).progress = _progress
 	(_bar as TimingBar).queue_redraw()
 
@@ -80,6 +82,7 @@ func _attempt() -> void:
 func reset_puzzle() -> void:
 	done = false
 	_hits = 0
+	_elapsed = 0.0
 	_progress = 0.0
 	_counter.text = Loc.t("puzzle.locked_count", [0, _hits_required])
 	set_status("", UITheme.MUTED)

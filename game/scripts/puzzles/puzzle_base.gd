@@ -26,6 +26,10 @@ func build() -> void:
 	pass
 
 
+func focus_first() -> void:
+	pass
+
+
 func reset_puzzle() -> void:
 	pass
 

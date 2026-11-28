@@ -35,6 +35,12 @@ class PipeTile:
 			out.append((direction + rot) % 4)
 		return out
 
+	func _ready() -> void:
+		focus_mode = Control.FOCUS_ALL
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		focus_entered.connect(queue_redraw)
+		focus_exited.connect(queue_redraw)
+
 	func _draw() -> void:
 		var rect := Rect2(Vector2.ZERO, size)
 		draw_rect(rect, Color(0.03, 0.07, 0.1, 0.95))
@@ -43,9 +49,18 @@ class PipeTile:
 		for direction: int in connections():
 			draw_line(center, center + DIRS[direction] * size * 0.5, accent, 9.0)
 		draw_circle(center, 9.0, accent)
+		if has_focus():
+			draw_rect(rect.grow(-3.0), Color("#f2b544"), false, 3.0)
 
 	func _gui_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			accept_event()
+			clicked.emit(index)
+		elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A:
+			accept_event()
+			clicked.emit(index)
+		elif event.is_action_pressed("ui_accept"):
+			accept_event()
 			clicked.emit(index)
 
 
@@ -79,6 +94,18 @@ func build() -> void:
 			_tiles.append(tile)
 			index += 1
 
+	for y in 3:
+		for x in 4:
+			var tile: PipeTile = _tiles[y * 4 + x]
+			if x > 0:
+				tile.focus_neighbor_left = tile.get_path_to(_tiles[y * 4 + x - 1])
+			if x < 3:
+				tile.focus_neighbor_right = tile.get_path_to(_tiles[y * 4 + x + 1])
+			if y > 0:
+				tile.focus_neighbor_top = tile.get_path_to(_tiles[(y - 1) * 4 + x])
+			if y < 2:
+				tile.focus_neighbor_bottom = tile.get_path_to(_tiles[(y + 1) * 4 + x])
+
 	var note := UITheme.mono_label(Loc.t("puzzle.rotate_hint"), 13)
 	add_child(note)
 
@@ -103,6 +130,11 @@ func _rotate(index: int) -> void:
 		mark_solved()
 	else:
 		set_status(Loc.t("puzzle.power_offline"), UITheme.MUTED)
+
+
+func focus_first() -> void:
+	if not _tiles.is_empty():
+		(_tiles[0] as PipeTile).grab_focus()
 
 
 func _connection(cell: Vector2i) -> Array:

@@ -9,6 +9,7 @@ signal settings_closed
 
 var _root: Control
 var _chapter_card: Control
+var _chapter_tween: Tween
 var _chapter_title: Label
 var _chapter_sub: Label
 var _objective: Label
@@ -21,6 +22,8 @@ var _caption_serial := 0
 var _fade: ColorRect
 var _pause_layer: Control
 var _pause_resume: Button
+var _pause_settings: Button
+var _pause_journal: Button
 var _overlay_host: Control
 var _ending_layer: Control
 var _charge_value := 0
@@ -34,6 +37,7 @@ func _ready() -> void:
 	_ui_scale = float(GameState.settings.get("text_scale", 1.0))
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.theme = UITheme.make_theme()
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_root)
 
@@ -45,7 +49,8 @@ func _ready() -> void:
 
 	_overlay_host = Control.new()
 	_overlay_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_overlay_host.mouse_filter = Control.MOUSE_FILTER_STOP
+	# Empty host must not eat clicks intended for the pause layer below it.
+	_overlay_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_overlay_host)
 
 
@@ -188,14 +193,16 @@ func _build_pause() -> void:
 	var settings := UITheme.button(Loc.t("ui.settings"), 360)
 	settings.pressed.connect(open_settings)
 	column.add_child(settings)
+	_pause_settings = settings
 	var journal := UITheme.button(Loc.t("journal.title"), 360)
 	journal.pressed.connect(open_journal)
 	column.add_child(journal)
+	_pause_journal = journal
 	var menu := UITheme.button(Loc.t("ui.exit_to_menu"), 360)
 	menu.pressed.connect(func() -> void: menu_requested.emit())
 	column.add_child(menu)
 	column.add_child(UITheme.spacer(8))
-	var version := UITheme.mono_label("NEBULA %s · Godot 4.7.2" % str(GameState.game_info.get("version", "0.9.2-rc1")), 12)
+	var version := UITheme.mono_label("NEBULA %s · Godot 4.7.2" % str(GameState.game_info.get("version", "0.9.3-rc1")), 12)
 	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(version)
 
@@ -203,20 +210,41 @@ func _build_pause() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if _pause_layer.visible:
+			# Settings/journal close themselves first; this is the fallback.
+			if _close_top_overlay():
+				get_viewport().set_input_as_handled()
+				return
 			close_pause()
 		elif _overlay_host.get_child_count() == 0:
 			open_pause()
 		get_viewport().set_input_as_handled()
 
 
+func _close_top_overlay() -> bool:
+	for index in range(_overlay_host.get_child_count() - 1, -1, -1):
+		var panel := _overlay_host.get_child(index)
+		if panel == null or panel.is_queued_for_deletion():
+			continue
+		if panel is SettingsPanel:
+			(panel as SettingsPanel)._close()
+			return true
+		if panel is JournalPanel:
+			(panel as JournalPanel)._close()
+			return true
+		return false
+	return false
+
+
 func show_chapter_card(title: String, subtitle: String) -> void:
 	_chapter_title.text = title
 	_chapter_sub.text = subtitle
 	_chapter_card.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(_chapter_card, "modulate:a", 1.0, 0.8)
-	tween.tween_interval(2.4)
-	tween.tween_property(_chapter_card, "modulate:a", 0.0, 1.0)
+	if _chapter_tween != null and _chapter_tween.is_valid():
+		_chapter_tween.kill()
+	_chapter_tween = create_tween()
+	_chapter_tween.tween_property(_chapter_card, "modulate:a", 1.0, 0.8)
+	_chapter_tween.tween_interval(2.4)
+	_chapter_tween.tween_property(_chapter_card, "modulate:a", 0.0, 1.0)
 
 
 func set_objective(text_value: String) -> void:
@@ -282,10 +310,19 @@ func fade_out(duration: float = 0.6) -> void:
 
 
 func open_pause() -> void:
+	if _pause_layer.visible or _overlay_host.get_child_count() > 0:
+		return
 	AudioManager.play_sfx("sfx_ui", "UI")
 	_pause_layer.visible = true
 	get_tree().paused = true
 	set_prompt("")
+	# Chapter intros are transient; kill the tween so it cannot fade back in over the dimmer.
+	if _chapter_tween != null and _chapter_tween.is_valid():
+		_chapter_tween.kill()
+	if _chapter_card != null:
+		_chapter_card.modulate.a = 0.0
+	if _caption != null:
+		_caption.visible = false
 	if _pause_resume != null:
 		_pause_resume.grab_focus()
 
@@ -302,15 +339,19 @@ func is_paused() -> bool:
 
 func open_settings() -> void:
 	var panel := SettingsPanel.new()
-	panel.closed.connect(func() -> void: settings_closed.emit())
+	panel.closed.connect(func() -> void:
+		settings_closed.emit()
+		if _pause_settings != null and _pause_settings.is_inside_tree():
+			_pause_settings.grab_focus())
 	_overlay_host.add_child(panel)
-	_overlay_host.mouse_filter = Control.MOUSE_FILTER_STOP
-	panel.tree_exited.connect(func() -> void: _overlay_host.mouse_filter = Control.MOUSE_FILTER_IGNORE)
 
 
 func open_journal() -> JournalPanel:
 	set_prompt("")
 	var panel := JournalPanel.new()
+	panel.closed.connect(func() -> void:
+		if _pause_journal != null and _pause_journal.is_inside_tree():
+			_pause_journal.grab_focus())
 	_overlay_host.add_child(panel)
 	return panel
 

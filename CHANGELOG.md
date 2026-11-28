@@ -4,6 +4,49 @@ All notable changes to NEBULA are recorded here. The project is a local release 
 public release or version tag exists yet. Format follows Keep a Changelog, versions follow
 semantic versioning for the build metadata.
 
+## [0.9.3-rc1] — 2026-11-28
+
+Focused stabilization candidate built on the verified 0.9.2 commit
+`9a8fd80915217ed0bfbc37bfdbd3932573cda23c`. This is **not a 1.0 release** and does not replace
+the 0.9.2 qualification artifacts.
+
+### Fixed
+
+- Player sprite was scaled at `0.027` world units per pixel, making the visible body 6.912 m tall
+  behind a 1.8 m capsule and placing the feet ~2.39 m below the floor. The sprite now uses `0.007`
+  units per pixel and sits at `y=0.961`; the lowest foot row aligns to the capsule foot and no
+  animation frame penetrates the floor. The idle foot sits ~2.8 cm above the capsule bottom.
+- Empty HUD overlay host used `MOUSE_FILTER_STOP` above the pause layer, so Resume ignored real
+  pointer clicks. The host now starts as `MOUSE_FILTER_IGNORE`, and Escape from Settings closes
+  only Settings while the game stays paused.
+- Puzzle goal line had 15 px of height and was clipped; the hidden autowrapped hint label reported
+  a 1672 px minimum height at width 0 and compressed the header. The panel is now 1004×760 logical,
+  the goal row is 24 px, and the hint has an explicit 900 px width.
+- Rotate-grid tiles had no keyboard/gamepad activation or visible focus. Tiles are focusable,
+  show an amber focus border, activate on click/Enter/Space/gamepad A, and support 4×3 focus
+  traversal.
+- Light-mix channel headers repeated the key for single-letter channels (`R  R`).
+- Timing puzzle advanced from wall-clock milliseconds, so a pause or frame hitch moved the marker;
+  it now advances from accumulated frame deltas and resets its phase.
+- Pause/settings/journal now use the shared UI theme, restore focus to the pause button that opened
+  them, and do not leave the chapter intro title behind the pause dimmer.
+- Regenerated `web/content/levels` now carries the unique `chapter-1-end`/`chapter-2-end` trigger IDs
+  already present in the canonical and game copies.
+
+### Verified locally
+
+- Godot headless suite: **208 checks / 0 failures**.
+- Godot windowed suite at 1280×720: **208 checks / 0 failures**, including a real pointer Resume
+  click and a synthetic gamepad-A tile activation; repeated windowed runs were used to remove a
+  test-only mid-jump flake in the chapter grounding assertion.
+- Pause, Settings, Journal and the eight puzzle panels were captured at 1280×720, 1366×768 and
+  1600×900; the host display tops out at 1920×1061, where the 1004×760 panel still fits.
+
+### Not verified here
+
+- Human pause/gamepad/puzzle playthrough and a clean-machine run. 0.9.3 is a candidate, not a 1.0
+  readiness claim.
+
 ## [0.9.2-rc1] — 2026-11-28
 
 Qualification release candidate built on the verified 0.9.1 fix commit

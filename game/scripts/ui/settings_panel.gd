@@ -55,6 +55,7 @@ func _ready() -> void:
 	var close_button := UITheme.button(Loc.t("ui.close"), 120)
 	close_button.pressed.connect(_close)
 	header.add_child(close_button)
+	close_button.call_deferred("grab_focus")
 	layout.add_child(header)
 
 	var tabs := TabContainer.new()
@@ -209,6 +210,9 @@ func _start_rebind(action: String, button: Button) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _awaiting_action.is_empty():
+		if event.is_action_pressed("pause"):
+			_close()
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key := (event as InputEventKey).physical_keycode

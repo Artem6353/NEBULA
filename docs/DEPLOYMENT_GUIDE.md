@@ -8,7 +8,7 @@ not a deployment of the game or site.
 
 | Component | Artifact | Deployable now? |
 |---|---|---|
-| Game (Windows) | `builds/NEBULA-windows-0.9.2-rc1.zip` | Yes, as a downloadable local build, if the owner chooses a host |
+| Game (Windows) | `builds/NEBULA-windows-0.9.3-rc1.zip` | Yes, as a downloadable local build, if the owner chooses a host |
 | Site | `web/out/` static directory | Yes, to a static host that supports the deployment contract below, after owner approval |
 | Backend | `backend/migrations/0001_init.sql` | No, staging only; no Supabase project exists |
 | Local adapter | `backend/local/server.mjs` | No, loopback development only |
@@ -26,16 +26,16 @@ No domain, DNS, CDN, Supabase project, email provider or store page is configure
 
 ```powershell
 $godot = "C:\Users\artem\Desktop\Godot\Godot_v4.7.2-stable_win64_console.exe"
-New-Item -ItemType Directory -Force D:\NEBULA\builds\windows-0.9.2 | Out-Null
-& $godot --headless --path D:\NEBULA\game --export-release "Windows Desktop" D:\NEBULA\builds\windows-0.9.2\NEBULA.exe
+New-Item -ItemType Directory -Force D:\NEBULA\builds\windows-0.9.3 | Out-Null
+& $godot --headless --path D:\NEBULA\game --export-release "Windows Desktop" D:\NEBULA\builds\windows-0.9.3\NEBULA.exe
 ```
 
-The preset embeds the PCK. The current executable is **119,088,776 bytes**, SHA-256
-`812053f178b817ff4afe5cc3fcd9cf5578de382ff0621d8550fd038f370ba9ec`.
+The preset embeds the PCK. The current executable is **119,091,352 bytes**, SHA-256
+`719F27FF57FC17F67A91D4F31CE6374EA07E356DD73AE567B93D16277AAC37FE`.
 Verify:
 
 ```powershell
-& D:\NEBULA\builds\windows-0.9.2\NEBULA.exe --headless --quit
+& D:\NEBULA\builds\windows-0.9.3\NEBULA.exe --headless --quit
 ```
 
 Expected: exit 0. If the export is locked, close any running `NEBULA.exe`, wait a few seconds and
@@ -44,14 +44,14 @@ retry.
 ### Package
 
 ```powershell
-# Stage exactly these four files in builds/package-0.9.2-rc1:
+# Stage exactly these four files in builds/package-0.9.3-rc1:
 # NEBULA.exe, LICENSE.md, ASSET_ATTRIBUTION.md, README.txt
-Compress-Archive -Path D:\NEBULA\builds\package-0.9.2-rc1\* -DestinationPath D:\NEBULA\builds\NEBULA-windows-0.9.2-rc1.zip -Force
-Get-FileHash D:\NEBULA\builds\NEBULA-windows-0.9.2-rc1.zip -Algorithm SHA256
+Compress-Archive -Path D:\NEBULA\builds\package-0.9.3-rc1\* -DestinationPath D:\NEBULA\builds\NEBULA-windows-0.9.3-rc1.zip -Force
+Get-FileHash D:\NEBULA\builds\NEBULA-windows-0.9.3-rc1.zip -Algorithm SHA256
 ```
 
-The current ZIP is **47,789,424 bytes**, SHA-256
-`2a8352e4af1a30b1bf18ec402fe4529481d834664ea9f2315a5a5c4e93e70b72`. Update
+The current ZIP is **47,791,862 bytes**, SHA-256
+`A13A8F3ECF34B2F6B01AB59DF3FA65700D56B5088ADF81B5E7002DD6DABE9CB2`. Update
 `web/content/build.json` with the measured size/checksum, then rebuild the site. Never publish a
 checksum you did not just measure. Do not overwrite the old `builds/NEBULA-windows.zip` or
 `builds/windows/`.
@@ -70,7 +70,7 @@ npx playwright test
 `NEXT_PUBLIC_SITE_URL` is **required for canonical URLs, `sitemap.xml` and the `Sitemap:` line in
 `robots.txt`**. If it is unset, the site deliberately generates an empty sitemap and no sitemap
 reference; it never falls back to a fabricated domain. The build output is `web/out/` (37 static
-pages in 0.9.2-rc1).
+pages in 0.9.3-rc1).
 
 Serve `out/` with a host that returns `index.html` for directory paths, a real 404 for unknown
 paths, and the generated RSC payload files for client navigation. Next.js emits dotted filenames

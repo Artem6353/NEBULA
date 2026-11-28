@@ -24,7 +24,11 @@ func build() -> void:
 		var channel: Dictionary = channel_value
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
-		var name_label := UITheme.mono_label(str(channel.get("label", "?")) + "  " + str(channel.get("key", "")).to_upper(), 16, UITheme.PAPER)
+		var label_text := str(channel.get("label", "?"))
+		var key_text := str(channel.get("key", "")).to_upper()
+		if key_text != "" and key_text != label_text.to_upper():
+			label_text += "  " + key_text
+		var name_label := UITheme.mono_label(label_text, 16, UITheme.PAPER)
 		name_label.custom_minimum_size = Vector2(90, 0)
 		row.add_child(name_label)
 		var slider := HSlider.new()

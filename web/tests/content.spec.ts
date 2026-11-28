@@ -23,7 +23,7 @@ test('media page exposes ambient previews', async ({ page }) => {
 test('downloads page publishes checksum and constraints', async ({ page }) => {
   await page.goto('/en/downloads/');
   await expect(page.locator('.build-side')).toContainText('47.8 MB');
-  await expect(page.locator('.code-block').last()).toContainText('2a8352e4af1a30b1bf18ec402fe4529481d834664ea9f2315a5a5c4e93e70b72');
+  await expect(page.locator('.code-block').last()).toContainText('A13A8F3ECF34B2F6B01AB59DF3FA65700D56B5088ADF81B5E7002DD6DABE9CB2');
   const inactive = page.getByRole('link', { name: 'No public link' });
   await expect(inactive).toHaveAttribute('aria-disabled', 'true');
   await expect(inactive).not.toHaveAttribute('href');

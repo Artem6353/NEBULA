@@ -44,6 +44,7 @@ func _ready() -> void:
 	var close_button := UITheme.button(Loc.t("ui.close"), 120)
 	close_button.pressed.connect(_close)
 	header.add_child(close_button)
+	close_button.call_deferred("grab_focus")
 	layout.add_child(header)
 
 	var body := HBoxContainer.new()

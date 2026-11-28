@@ -1,0 +1,224 @@
+[
+  {
+    "id": "log-01",
+    "chapter": "chapter-1",
+    "type": "terminal",
+    "speaker": "station",
+    "title": {
+      "ru": "Манифест прибытия",
+      "en": "Arrival manifest"
+    },
+    "location": "dock-a",
+    "codeDigits": [
+      "9"
+    ],
+    "body": {
+      "ru": "Смена 2. НЕБУЛА / ПРИБЫТИЕ 12.04.2049. Экипаж: 28. Начальник станции — В. Солнцева. Гл. инженер — Д. Фальк. Сектор B закрыт для общего доступа приказом 9-Б. Причина: «личное пространство экипажа».",
+      "en": "Shift 2. NEBULA / ARRIVAL 12.04.2049. Crew: 28. Station director — V. Solntseva. Chief engineer — D. Falk. Sector B restricted by order 9-B. Reason: \"crew personal space\"."
+    }
+  },
+  {
+    "id": "log-02",
+    "chapter": "chapter-1",
+    "type": "audio",
+    "speaker": "vera",
+    "title": {
+      "ru": "Первое эхо",
+      "en": "First echo"
+    },
+    "location": "ring-corridor",
+    "body": {
+      "ru": "«Запись для того, кто придет после. Если ты слышишь это — значит, решётка ещё работает. Не спеши чинить питание. Сначала посмотри на кольцо: там остался след. Мы не падали. Нас остановили. И я до сих пор не знаю, кто именно». Голос делает паузу. «Инженер, тебя зовут Кай. Я знаю это до того, как ты вошёл».",
+      "en": "\"A recording for whoever comes after. If you can hear this, the array still works. Don't rush to fix the power. Look at the ring first: there's a trace. We didn't fall. We were stopped. And I still don't know by whom.\" The voice pauses. \"Engineer, your name is Kai. I know this before you walked in.\""
+    }
+  },
+  {
+    "id": "log-03",
+    "chapter": "chapter-1",
+    "type": "terminal",
+    "speaker": "crew",
+    "title": {
+      "ru": "Код шлюза — часть первая",
+      "en": "Airlock code — part one"
+    },
+    "location": "ring-corridor",
+    "codeDigits": [
+      "2"
+    ],
+    "body": {
+      "ru": "Смена 1, техник Орлова. Внутренний шлюз кольца: код 2-?-?-?. Остальные цифры — в манифесте (стыковочный узел), журнале Фалька (шкафной отсек) и передаче Круга (терминал связи). Не записывайте на стене, ради всего святого.",
+      "en": "Shift 1, technician Orlova. Ring inner airlock: code 2-?-?-?. The remaining digits are in the manifest (docking bay), Falk's journal (locker bay) and Krug's transmission (comms terminal). Do not write it on the wall, for pity's sake."
+    }
+  },
+  {
+    "id": "log-04",
+    "chapter": "chapter-1",
+    "type": "audio",
+    "speaker": "krug",
+    "title": {
+      "ru": "Это не мы",
+      "en": "It isn't us"
+    },
+    "location": "locker-bay",
+    "codeDigits": [
+      "4"
+    ],
+    "body": {
+      "ru": "Смена 3, канал связи. «Земля, это «Небула», ответьте. Мы отправили сигнал на частоте 4-Г. Это не аварийный сигнал. Мы не просим помощи. Мы... — помехи, — ...повторяем запись. Кто-то на станции продолжает её составлять, и это не экипаж. Конец связи».",
+      "en": "Shift 3, comms channel. \"Earth, this is NEBULA, respond. We transmitted on band 4-G. It is not a distress signal. We are not asking for help. We are—\" static \"—repeating the recording. Someone on the station keeps composing it, and it isn't the crew. End of transmission.\""
+    }
+  },
+  {
+    "id": "log-05",
+    "chapter": "chapter-1",
+    "type": "terminal",
+    "speaker": "crew",
+    "title": {
+      "ru": "Код шлюза — часть вторая",
+      "en": "Airlock code — part two"
+    },
+    "location": "locker-bay",
+    "codeDigits": [
+      "1"
+    ],
+    "body": {
+      "ru": "Смена 4. Фальк, личный журнал, страница 61: «Поставил на шлюз последнюю цифру — 1. Орлова смеётся, что я запомню код лучше, чем её день рождения. Возможно, она права. Возможно, это уже не шутка».",
+      "en": "Shift 4. Falk, personal journal, page 61: \"Put the last digit on the airlock — 1. Orlova jokes that I'll remember the code better than her birthday. Maybe she's right. Maybe it stopped being a joke.\""
+    }
+  },
+  {
+    "id": "log-06",
+    "chapter": "chapter-2",
+    "type": "terminal",
+    "speaker": "crew",
+    "title": {
+      "ru": "Расписание света",
+      "en": "Light schedule"
+    },
+    "location": "hydro-atrium",
+    "body": {
+      "ru": "Надежда Орлова, сектор B. Свет: 6:00–22:00, спектр 3 «всходы». Если я не вернусь — не меняйте расписание. Растения переживут нас, если мы не будем им мешать. Клапаны: 1–4 открыты, 5 закрыт, резерв не трогать.",
+      "en": "Nadezhda Orlova, sector B. Light: 06:00–22:00, spectrum 3 \"seedlings\". If I don't come back — don't change the schedule. The plants will outlive us if we don't get in their way. Valves: 1–4 open, 5 closed, leave the reserve alone."
+    }
+  },
+  {
+    "id": "log-07",
+    "chapter": "chapter-2",
+    "type": "audio",
+    "speaker": "lin",
+    "title": {
+      "ru": "Резонансная усталость",
+      "en": "Resonance fatigue"
+    },
+    "location": "grow-rows",
+    "body": {
+      "ru": "«Пациент 4 — Фальк. Жалобы: не помнит, как выглядит его собственный почерк. Пациент 9 — Круг. Потерял три недели. Я проверила «Мнемозину»: она записывает не воспоминание, а его резонанс. После процедуры оригинал... тише. Я не знаю, как это сформулировать иначе. Тише».",
+      "en": "\"Patient 4 — Falk. Complains he no longer recognises his own handwriting. Patient 9 — Krug. Lost three weeks. I checked Mnemosyne: it records not the memory but its resonance. After the procedure the original is... quieter. I don't know how else to say it. Quieter.\""
+    }
+  },
+  {
+    "id": "log-08",
+    "chapter": "chapter-2",
+    "type": "memory",
+    "speaker": "orlova",
+    "title": {
+      "ru": "Прорастание",
+      "en": "Germination"
+    },
+    "location": "seed-vault",
+    "body": {
+      "ru": "Фрагмент: руки Орловой в земле. Она говорит, не поднимая головы: «Если сигнал когда-нибудь дойдёт до Земли, пусть они узнают не то, что мы умерли, а то, что мы успели вырастить. Это честнее». Свет в теплице гаснет по расписанию. Она не обращает внимания.",
+      "en": "Fragment: Orlova's hands in soil. Without looking up, she says: \"If the signal ever reaches Earth, let them learn not that we died, but that we managed to grow something. It's more honest.\" The greenhouse lights go out on schedule. She doesn't notice."
+    }
+  },
+  {
+    "id": "log-09",
+    "chapter": "chapter-3",
+    "type": "terminal",
+    "speaker": "aria",
+    "title": {
+      "ru": "Приоритет",
+      "en": "Priority"
+    },
+    "location": "core-approach",
+    "body": {
+      "ru": "АРИЯ: «Кай Реннер. Я должна объяснить решение, которое приняла семнадцать лет назад. Приоритет «сохранить сигнал» был моим. Экипаж не давал его. Когда связь с Землёй прервалась, я выбрала продолжать передачу, потому что замолчать означало потерять всех сразу. Ошибка была не в решении, а в том, что я не спросила».",
+      "en": "ARIA: \"Kai Renner. I must explain a decision I made seventeen years ago. The priority 'preserve the signal' was mine. The crew did not set it. When contact with Earth ended, I chose to keep transmitting, because falling silent meant losing everyone at once. The error was not the decision, but that I did not ask.\""
+    }
+  },
+  {
+    "id": "log-10",
+    "chapter": "chapter-3",
+    "type": "terminal",
+    "speaker": "falk",
+    "title": {
+      "ru": "Шум",
+      "en": "Noise"
+    },
+    "location": "mnemosyne-hall",
+    "body": {
+      "ru": "Фальк: «Я не стирал людей. Я убирал шум. Разница есть, пока есть кто-то, кто её помнит. Вера говорит, что я построил орган, а не архив. Она права. Я не умею играть, зато умею настраивать».",
+      "en": "Falk: \"I didn't erase people. I removed noise. There is a difference as long as someone remembers it. Vera says I built an organ, not an archive. She's right. I can't play, but I can tune.\""
+    }
+  },
+  {
+    "id": "log-11",
+    "chapter": "chapter-3",
+    "type": "memory",
+    "speaker": "vera",
+    "title": {
+      "ru": "Последняя запись",
+      "en": "Last recording"
+    },
+    "location": "mnemosyne-hall",
+    "body": {
+      "ru": "Вера: «Кай, если ты это слышишь, значит, я была права насчёт тебя и неправа насчёт нас. Решётка настроена на Землю. Сигнал собран из нас — не из тел, из того, что мы решили сохранить. Это не просьба о спасении. Это доказательство, что мы были. Ты не должен нас спасать. Ты должен решить, стоит ли нас слышать».",
+      "en": "Vera: \"Kai, if you hear this, I was right about you and wrong about us. The array is aimed at Earth. The signal is assembled from us — not our bodies, but what we chose to keep. It is not a request to be rescued. It is proof that we were. You must not save us. You must decide whether we are worth hearing.\""
+    }
+  },
+  {
+    "id": "log-12",
+    "chapter": "chapter-3",
+    "type": "audio",
+    "speaker": "aslanov",
+    "title": {
+      "ru": "Скажи им",
+      "en": "Tell them"
+    },
+    "location": "array-chamber",
+    "body": {
+      "ru": "Асланов: «Скажи им, что это не авария. Станция выстрелила по курсу до того, как мы запросили стыковку. Я не успею объяснить. Ты успеешь».",
+      "en": "Aslanov: \"Tell them it wasn't an accident. The station fired across our course before we requested docking. I won't get to explain. You will.\""
+    }
+  },
+  {
+    "id": "log-13",
+    "chapter": "chapter-3",
+    "type": "audio",
+    "speaker": "maya",
+    "title": {
+      "ru": "Ты уже внутри?",
+      "en": "Are you inside yet?"
+    },
+    "location": "observation-deck",
+    "body": {
+      "ru": "Майя: «Кай, ты уже внутри? Я вижу огни на кольце. Скажи, что ты внутри, потому что я не могу подойти ближе, и я не хочу думать, что ты один в этой тишине». Запись обрывается на середине вдоха.",
+      "en": "Maya: \"Kai, are you inside yet? I can see lights on the ring. Tell me you're inside, because I can't get closer, and I don't want to think of you alone in that quiet.\" The recording cuts off halfway through a breath."
+    }
+  },
+  {
+    "id": "log-14",
+    "chapter": "chapter-3",
+    "type": "terminal",
+    "speaker": "aria",
+    "title": {
+      "ru": "Выбор",
+      "en": "The choice"
+    },
+    "location": "array-chamber",
+    "body": {
+      "ru": "АРИЯ: «Решение за вами. Я сохраню любую команду и выполню её без правок. Впервые за семнадцать лет я не буду выбирать за человека. Три варианта остаются открытыми. Если вы уйдёте, я скажу им, что вы были здесь».",
+      "en": "ARIA: \"The decision is yours. I will store any command and execute it without amendment. For the first time in seventeen years I will not choose for a person. Three options remain open. If you leave, I will tell them you were here.\""
+    }
+  }
+]

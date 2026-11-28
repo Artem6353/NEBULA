@@ -1,0 +1,9 @@
+{
+  "version": "0.9.0-rc1",
+  "filename": "NEBULA-windows.zip",
+  "sizeBytes": 47787595,
+  "sha256": "49f08a2c6e27fbaf97571ca852fd1f904095b2b8800cbc05d5c109d73f99f6c7",
+  "builtAt": "2026-11-28",
+  "engine": "Godot 4.7.2 stable",
+  "platform": "Windows x64"
+}

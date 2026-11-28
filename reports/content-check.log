@@ -1,0 +1,5 @@
+﻿synced content -> game\data
+synced content -> web\content
+content counts -> characters.json: 9, locations.json: 10, artifacts.json: 12, story.json: 14, puzzles.json: 8
+content validation OK: 3 chapters, 8 puzzles, 12 artifacts, 14 logs, 3 levels
+locales: 113 keys, 67 literal keys referenced

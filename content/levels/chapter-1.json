@@ -1,0 +1,261 @@
+{
+  "id": "chapter-1",
+  "title": {
+    "ru": "Глава I — Стыковочное кольцо",
+    "en": "Chapter I — The Docking Ring"
+  },
+  "subtitle": {
+    "ru": "Станция жива. Никто не отвечает.",
+    "en": "The station is alive. Nobody answers."
+  },
+  "ambience": "amb_ring",
+  "objective": {
+    "ru": "Восстановить питание кольца и открыть внутренний шлюз.",
+    "en": "Restore ring power and open the inner airlock."
+  },
+  "palette": {
+    "sky": "#0b1a2a",
+    "fog": "#05080f",
+    "accent": "#63d6c4"
+  },
+  "spawn": {
+    "x": -36,
+    "y": 1.4
+  },
+  "camera": {
+    "height": 3.4,
+    "distance": 13
+  },
+  "rooms": [
+    {
+      "id": "dock-a",
+      "x0": -40,
+      "x1": -12,
+      "kind": "dock",
+      "accent": "#63d6c4",
+      "ceiling": 7
+    },
+    {
+      "id": "ring-corridor",
+      "x0": -12,
+      "x1": 18,
+      "kind": "corridor",
+      "accent": "#63d6c4",
+      "ceiling": 5
+    },
+    {
+      "id": "locker-bay",
+      "x0": 18,
+      "x1": 52,
+      "kind": "locker",
+      "accent": "#63d6c4",
+      "ceiling": 5
+    }
+  ],
+  "props": [
+    {
+      "module": "mod_crate",
+      "x": -30,
+      "z": -1.4,
+      "rot": 0.35
+    },
+    {
+      "module": "mod_crate",
+      "x": -29,
+      "z": -2.1,
+      "rot": -0.2
+    },
+    {
+      "module": "mod_pylon",
+      "x": -20,
+      "z": -2.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_terminal",
+      "x": -33,
+      "z": -1.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_glass",
+      "x": -26,
+      "z": -2.6,
+      "rot": 0
+    },
+    {
+      "module": "mod_pylon",
+      "x": -2,
+      "z": -2.3,
+      "rot": 0
+    },
+    {
+      "module": "mod_crate",
+      "x": 26,
+      "z": -1.8,
+      "rot": 0.1
+    },
+    {
+      "module": "mod_terminal",
+      "x": 22,
+      "z": -1.3,
+      "rot": 0
+    },
+    {
+      "module": "mod_glass",
+      "x": 42,
+      "z": -2.6,
+      "rot": 0
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-power",
+      "x": -12,
+      "requires": "power-routing",
+      "label": {
+        "ru": "Внутренняя переборка",
+        "en": "Inner bulkhead"
+      }
+    },
+    {
+      "id": "door-airlock",
+      "x": 18,
+      "requires": "airlock-code",
+      "label": {
+        "ru": "Шлюз сектора B",
+        "en": "Sector B airlock"
+      }
+    }
+  ],
+  "interactables": [
+    {
+      "id": "term-01",
+      "type": "terminal",
+      "x": -33,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-01"
+    },
+    {
+      "id": "art-falk-tag",
+      "type": "artifact",
+      "x": -28,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "crew-tag-falk"
+    },
+    {
+      "id": "puzzle-power",
+      "type": "puzzle",
+      "x": -20,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "power-routing"
+    },
+    {
+      "id": "echo-node-1",
+      "type": "echo_node",
+      "x": -14,
+      "y": 1,
+      "z": -0.5
+    },
+    {
+      "id": "term-02",
+      "type": "terminal",
+      "x": -4,
+      "y": 1.2,
+      "z": -0.8,
+      "log": "log-03"
+    },
+    {
+      "id": "art-manifest",
+      "type": "artifact",
+      "x": 4,
+      "y": 1.1,
+      "z": -0.7,
+      "artifact": "ring-manifest"
+    },
+    {
+      "id": "puzzle-code",
+      "type": "puzzle",
+      "x": 13,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "airlock-code"
+    },
+    {
+      "id": "term-03",
+      "type": "terminal",
+      "x": 22,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-04"
+    },
+    {
+      "id": "art-echo-fork",
+      "type": "artifact",
+      "x": 29,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "echo-fork"
+    },
+    {
+      "id": "term-04",
+      "type": "terminal",
+      "x": 35,
+      "y": 1.2,
+      "z": -0.7,
+      "log": "log-05"
+    },
+    {
+      "id": "puzzle-calibration",
+      "type": "puzzle",
+      "x": 44,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "echo-calibration"
+    },
+    {
+      "id": "term-05",
+      "type": "terminal",
+      "x": 48,
+      "y": 1.2,
+      "z": -0.5,
+      "log": "log-02"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "intro",
+      "x": -34,
+      "y": 1.4,
+      "text": {
+        "ru": "«Фотон-9» пристыкован жёстко. Кольцо держит давление. Пока.",
+        "en": "Photon-9 is hard-docked. The ring is holding pressure. For now."
+      },
+      "style": "note"
+    },
+    {
+      "id": "echo-tutorial",
+      "x": -24,
+      "y": 1.4,
+      "text": {
+        "ru": "Эхо-импульс: [Q] проявляет энергетические следы. Узлы резонанса восстанавливают заряды.",
+        "en": "Echo pulse: [Q] reveals energy traces. Resonance nodes restore charges."
+      },
+      "style": "tutorial"
+    },
+    {
+      "id": "chapter-end",
+      "x": 51,
+      "y": 1.4,
+      "text": {
+        "ru": "Калибровка завершена. Сектор B открыт.",
+        "en": "Calibration complete. Sector B is open."
+      },
+      "style": "chapter",
+      "next": "chapter-2"
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "dock-a",
+    "chapter": "chapter-1",
+    "name": {
+      "ru": "Стыковочный узел A",
+      "en": "Docking Node A"
+    },
+    "subtitle": {
+      "ru": "Точка входа",
+      "en": "Point of entry"
+    },
+    "accent": "#63d6c4",
+    "body": {
+      "ru": "Кольцо, в которое ударил «Фотон-9». Сорванные крепления, выцветшая разметка, аварийные лампы на последнем резерве. Здесь ещё пахнет озоном и обожжённым металлом — единственное место на станции, где что-то произошло недавно.",
+      "en": "The ring Photon-9 struck. Torn clamps, faded markings, emergency lamps on their last reserve. It still smells of ozone and scorched metal — the only place on the station where something happened recently."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "I"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Разгерметизация",
+          "en": "Depressurisation"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Первая запись Веры",
+          "en": "Vera's first recording"
+        }
+      }
+    ],
+    "image": "assets/locations/dock-a.png"
+  },
+  {
+    "id": "ring-corridor",
+    "chapter": "chapter-1",
+    "name": {
+      "ru": "Коридор кольца",
+      "en": "Ring Corridor"
+    },
+    "subtitle": {
+      "ru": "Первый километр",
+      "en": "First kilometre"
+    },
+    "accent": "#4fb3c9",
+    "body": {
+      "ru": "Длинный технический коридор, соединяющий стыковочные узлы. Световые полосы вдоль пола включаются от шагов и гаснут за спиной. На стенах — маршрутные метки экипажа, написанные от руки поверх заводской трафаретной печати.",
+      "en": "A long service corridor linking the docking nodes. Light strips along the floor wake at footsteps and die behind you. On the walls, crew route marks written by hand over factory stencils."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "I"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Обесточенные секции",
+          "en": "Unpowered sections"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Терминал распределителя",
+          "en": "Distributor terminal"
+        }
+      }
+    ],
+    "image": "assets/locations/ring-corridor.png"
+  },
+  {
+    "id": "locker-bay",
+    "chapter": "chapter-1",
+    "name": {
+      "ru": "Шкафной отсек",
+      "en": "Locker Bay"
+    },
+    "subtitle": {
+      "ru": "Чужие вещи",
+      "en": "Other people's things"
+    },
+    "accent": "#8aa0b8",
+    "body": {
+      "ru": "Двадцать восемь шкафчиков, двадцать восемь имён. Часть открыта, часть заперта изнутри. На полу — брошенный ботинок и детский рисунок, приклеенный к металлу клейкой лентой, которая должна была давно высохнуть.",
+      "en": "Twenty-eight lockers, twenty-eight names. Some open, some locked from the inside. On the floor: an abandoned boot and a child's drawing taped to the metal with tape that should have dried out long ago."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "I"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Нет",
+          "en": "None"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Жетон Фалька",
+          "en": "Falk's crew tag"
+        }
+      }
+    ],
+    "image": "assets/locations/locker-bay.png"
+  },
+  {
+    "id": "hydro-atrium",
+    "chapter": "chapter-2",
+    "name": {
+      "ru": "Атриум гидропоники",
+      "en": "Hydroponics Atrium"
+    },
+    "subtitle": {
+      "ru": "Сад, который не знает",
+      "en": "A garden that doesn't know"
+    },
+    "accent": "#8fe36a",
+    "body": {
+      "ru": "Трёхъярусный атриум, заросший так плотно, что металл виден только у пола. Лампы горят по расписанию, составленному Надеждой Орловой семнадцать лет назад. В воздухе держится влажность и сладкий запах перезревших плодов.",
+      "en": "A three-tier atrium grown so dense that metal shows only at floor level. Lamps burn on a schedule Nadezhda Orlova wrote seventeen years ago. Humidity and the sweet smell of overripe fruit hang in the air."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "II"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Нестабильные полы",
+          "en": "Unstable floors"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Спектр роста",
+          "en": "Growth spectrum"
+        }
+      }
+    ],
+    "image": "assets/locations/hydro-atrium.png"
+  },
+  {
+    "id": "grow-rows",
+    "chapter": "chapter-2",
+    "name": {
+      "ru": "Гряды",
+      "en": "Grow Rows"
+    },
+    "subtitle": {
+      "ru": "Еда для двадцати восьми",
+      "en": "Food for twenty-eight"
+    },
+    "accent": "#5fbf7a",
+    "body": {
+      "ru": "Гидропонические желоба выстроены в четыре ряда. Клапаны, которые когда-то переключали вручную, теперь соединены в сеть, которую АРИЯ поддерживала без людей. Вода в ней до сих пор идёт — но не туда, куда нужно.",
+      "en": "Hydroponic troughs stand in four rows. Valves once switched by hand are now wired into a network ARIA maintained without people. Water still flows through it — just not where it is needed."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "II"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Потоки под давлением",
+          "en": "Pressurised flows"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Семенной контейнер",
+          "en": "Seed container"
+        }
+      }
+    ],
+    "image": "assets/locations/grow-rows.png"
+  },
+  {
+    "id": "seed-vault",
+    "chapter": "chapter-2",
+    "name": {
+      "ru": "Хранилище семян",
+      "en": "Seed Vault"
+    },
+    "subtitle": {
+      "ru": "Обещание",
+      "en": "A promise"
+    },
+    "accent": "#d9c86b",
+    "body": {
+      "ru": "Герметичная камера с образцами семян Земли. Здесь Орлова хранила то, что считала главным доказательством: станция должна была вернуться домой не с отчётом, а с жизнью. Её последняя запись сделана здесь.",
+      "en": "A sealed chamber of Earth seed samples. Here Orlova kept what she considered the real proof: the station was meant to come home not with a report but with life. Her last recording was made here."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "II"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Низкий кислород",
+          "en": "Low oxygen"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Прощальная запись",
+          "en": "Farewell recording"
+        }
+      }
+    ],
+    "image": "assets/locations/seed-vault.png"
+  },
+  {
+    "id": "core-approach",
+    "chapter": "chapter-3",
+    "name": {
+      "ru": "Подход к ядру",
+      "en": "Core Approach"
+    },
+    "subtitle": {
+      "ru": "Тишина по проводам",
+      "en": "Silence on the wires"
+    },
+    "accent": "#9c7bff",
+    "body": {
+      "ru": "Инженерный горизонт перед центральным комплексом. Освещение здесь не аварийное, а рабочее: кто-то оставил станцию в режиме ожидания, а не в режиме катастрофы. Это тревожит больше, чем тьма.",
+      "en": "The engineering horizon before the central complex. Lighting here is not emergency but operational: someone left the station on standby, not in disaster mode. That is more unsettling than darkness."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "III"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Активные контуры",
+          "en": "Live circuits"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Схема решётки",
+          "en": "Array schematic"
+        }
+      }
+    ],
+    "image": "assets/locations/core-approach.png"
+  },
+  {
+    "id": "mnemosyne-hall",
+    "chapter": "chapter-3",
+    "name": {
+      "ru": "Зал «Мнемозины»",
+      "en": "Mnemosyne Hall"
+    },
+    "subtitle": {
+      "ru": "Записанные",
+      "en": "The recorded"
+    },
+    "accent": "#c4a1ff",
+    "body": {
+      "ru": "Круглый зал, в центре — установка, похожая на орган из стекла и меди. Каждые девяносто два дня она проигрывает фрагменты памяти экипажа в эфир. Это не сообщение о помощи. Это то, что осталось от двадцати восьми человек, приведённое в порядок машиной.",
+      "en": "A round hall with an instrument at its centre, like an organ of glass and copper. Every ninety-two days it performs the crew's memory fragments into the ether. It is not a distress message. It is what remains of twenty-eight people, tidied by a machine."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "III"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Резонанс",
+          "en": "Resonance"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Истина о сигнале",
+          "en": "The truth of the signal"
+        }
+      }
+    ],
+    "image": "assets/locations/mnemosyne-hall.png"
+  },
+  {
+    "id": "array-chamber",
+    "chapter": "chapter-3",
+    "name": {
+      "ru": "Антенная камера",
+      "en": "Antenna Chamber"
+    },
+    "subtitle": {
+      "ru": "Куда смотрит станция",
+      "en": "Where the station looks"
+    },
+    "accent": "#ff7a59",
+    "body": {
+      "ru": "Четыре кольца решётки, направленные на Землю. Между ними — пустота и свет. Здесь Кай впервые слышит сигнал не как запись, а как голос, и понимает, что решение придётся принять самому.",
+      "en": "Four array rings aimed at Earth. Between them, emptiness and light. Here Kai first hears the signal not as a recording but as a voice, and understands the decision will be his alone."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "III"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Излучение",
+          "en": "Radiation"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Финальный выбор",
+          "en": "The final choice"
+        }
+      }
+    ],
+    "image": "assets/locations/array-chamber.png"
+  },
+  {
+    "id": "observation-deck",
+    "chapter": "chapter-3",
+    "name": {
+      "ru": "Смотровая палуба",
+      "en": "Observation Deck"
+    },
+    "subtitle": {
+      "ru": "Дом в двух километрах",
+      "en": "Home, two kilometres away"
+    },
+    "accent": "#7fa7ff",
+    "body": {
+      "ru": "Стеклянный сектор с видом на капсулу Майи и звёзды за ней. Единственное место на станции, где слышно, как работает тишина. Сюда приходят, когда нужно решить, что важнее: вернуться или остаться.",
+      "en": "A glass sector overlooking Maya's capsule and the stars beyond. The only place on the station where you can hear the silence working. People come here to decide what matters more: returning or staying."
+    },
+    "facts": [
+      {
+        "label": {
+          "ru": "Глава",
+          "en": "Chapter"
+        },
+        "value": "III"
+      },
+      {
+        "label": {
+          "ru": "Опасность",
+          "en": "Hazard"
+        },
+        "value": {
+          "ru": "Нет",
+          "en": "None"
+        }
+      },
+      {
+        "label": {
+          "ru": "Ключевая находка",
+          "en": "Key find"
+        },
+        "value": {
+          "ru": "Капсула Майи",
+          "en": "Maya's capsule"
+        }
+      }
+    ],
+    "image": "assets/locations/observation-deck.png"
+  }
+]

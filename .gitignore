@@ -1,0 +1,42 @@
+﻿# Godot
+game/.godot/
+game/*.import
+game/.mono/
+builds/
+*.tmp
+
+# Node
+node_modules/
+web/.next/
+web/out/
+web/.next-env.d.ts
+web/test-results/
+web/playwright-report/
+web/blob-report/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# GIMP / Blender scratch
+art-source/gimp/.gimpprofile/
+art-source/**/*.blend1
+art-source/**/*.blend2
+*.log
+!reports/*.log
+
+# Secrets вЂ” never commit
+.env
+.env.*
+!.env.example
+backend/local/*.db
+backend/local/data/
+backend/local/data.json
+backend/local/*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

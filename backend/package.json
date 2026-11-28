@@ -1,0 +1,14 @@
+{
+  "name": "nebula-backend",
+  "version": "0.9.0-rc1",
+  "private": true,
+  "type": "module",
+  "description": "NEBULA community API: Supabase schema, policies and local adapter.",
+  "scripts": {
+    "start": "node local/server.mjs",
+    "test": "node --test tests/api.test.mjs tests/schema.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  }
+}

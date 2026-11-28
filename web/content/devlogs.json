@@ -1,0 +1,64 @@
+[
+  {
+    "id": "devlog-04",
+    "date": "2026-11-27",
+    "title": {
+      "ru": "Дневник 04 — что значит 2.5D на практике",
+      "en": "Devlog 04 — what 2.5D means in practice"
+    },
+    "tags": [
+      "engine",
+      "art"
+    ],
+    "body": {
+      "ru": "Мы остановились на варианте: трёхмерная геометрия, фиксированная боковая камера, персонаж как Sprite3D с покадровой анимацией. Это даёт глубину света и материалов, но сохраняет читаемость платформера.\n\nПервый прототип с полноценным 3D-персонажем провалился по одной причине: в боковом ракурсе анимация читалась хуже, а стоимость ассетов выросла втрое. Второй прототип — Sprite3D — решил обе проблемы. Персонаж остаётся двухмерным, мир — трёхмерным, и граница между ними не выглядит как компромисс.\n\nЧто оказалось сложным: тени. Спрайт не отбрасывает их так, как меш. Мы добавили мягкую контактную тень-плоскость и настроили свет так, чтобы она не спорила с окружением.",
+      "en": "We settled on: three-dimensional geometry, a fixed side camera, the character as a Sprite3D with frame animation. It gives depth to light and materials while keeping platformer readability.\n\nThe first prototype with a fully 3D character failed for one reason: in a side view the animation read worse, and asset cost tripled. The second prototype — Sprite3D — solved both. The character stays two-dimensional, the world is three-dimensional, and the boundary doesn't look like a compromise.\n\nWhat proved hard: shadows. A sprite doesn't cast them like a mesh. We added a soft contact shadow plane and tuned the lighting so it doesn't fight the environment."
+    }
+  },
+  {
+    "id": "devlog-03",
+    "date": "2026-11-25",
+    "title": {
+      "ru": "Дневник 03 — сигнал как персонаж",
+      "en": "Devlog 03 — the signal as a character"
+    },
+    "tags": [
+      "narrative"
+    ],
+    "body": {
+      "ru": "Главная загадка игры — не «что случилось», а «кто продолжает говорить». Мы сознательно сделали сигнал не уликой, а действующим лицом: он меняется от главы к главе, становится чище, и к финалу игрок понимает, что слушает не запись, а чью-то попытку быть услышанным.\n\nИз этого выросла структура записей: в первой главе они обрывочны и административны, во второй — бытовые и человеческие, в третьей — прямые. Игрок не собирает лор, он учится слушать.",
+      "en": "The game's central mystery isn't \"what happened\" but \"who keeps speaking\". We deliberately made the signal a character rather than evidence: it changes chapter to chapter, grows clearer, and by the finale the player realises they are listening not to a recording but to someone's attempt to be heard.\n\nThat shaped the log structure: in chapter one they are fragmentary and administrative, in chapter two domestic and human, in chapter three direct. The player isn't collecting lore; they're learning to listen."
+    }
+  },
+  {
+    "id": "devlog-02",
+    "date": "2026-11-22",
+    "title": {
+      "ru": "Дневник 02 — восемь головоломок без наполнителя",
+      "en": "Devlog 02 — eight puzzles without filler"
+    },
+    "tags": [
+      "design",
+      "puzzles"
+    ],
+    "body": {
+      "ru": "Мы отказались от идеи «по головоломке на комнату». Восемь задач распределены по трём главам и каждая меняет состояние станции: питание, воду, свет, память. Ни одна не является вариацией предыдущей ради объёма — но у всех общий язык обратной связи: цвет, звук, короткая строка состояния.\n\nСложнее всего было с калибровкой эха: игрок должен понимать, что приближается к решению, не видя точных чисел. Мы добавили три индикатора расхождения и убрали числовые значения — стало честнее и приятнее.",
+      "en": "We rejected \"one puzzle per room\". The eight tasks are spread across three chapters and each changes the station's state: power, water, light, memory. None is a variation of another for the sake of volume — but all share a feedback language: colour, sound, a short status line.\n\nThe hardest was echo calibration: the player must feel they are approaching a solution without seeing exact numbers. We added three deviation indicators and removed numeric values — it became both fairer and more pleasant."
+    }
+  },
+  {
+    "id": "devlog-01",
+    "date": "2026-11-18",
+    "title": {
+      "ru": "Дневник 01 — почему станция, а не планета",
+      "en": "Devlog 01 — why a station, not a planet"
+    },
+    "tags": [
+      "concept"
+    ],
+    "body": {
+      "ru": "Планета даёт масштаб, но станция даёт границы. Нам была нужна история о людях, которые не могут уйти, и о системе, которая не может остановиться. Замкнутый объём с двадцатью восемью шкафчиками и двадцатью восемью именами работает сильнее, чем бесконечный горизонт.\n\nПоэтому «Небула» — не руина, а работающий механизм в режиме ожидания. Это меняет тон игры: игрок не исследует смерть, он исследует чью-то продолжающуюся работу.",
+      "en": "A planet offers scale, but a station offers limits. We needed a story about people who cannot leave, and a system that cannot stop. A closed volume with twenty-eight lockers and twenty-eight names works harder than an endless horizon.\n\nSo NEBULA is not a ruin but a working mechanism on standby. That changes the tone: the player isn't exploring death, but someone's continuing work."
+    }
+  }
+]

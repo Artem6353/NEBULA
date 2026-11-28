@@ -1,0 +1,430 @@
+{
+  "slug": "nebula",
+  "title": {
+    "ru": "НЕБУЛА — Эхо потерянного сигнала",
+    "en": "NEBULA — Echoes of the Lost Signal"
+  },
+  "shortTitle": {
+    "ru": "НЕБУЛА",
+    "en": "NEBULA"
+  },
+  "version": "0.9.0-rc1",
+  "status": "release-candidate-local",
+  "tagline": {
+    "ru": "Станция молчит семнадцать лет. Но каждые девяносто два дня кто-то выходит в эфир.",
+    "en": "The station has been silent for seventeen years. Yet every ninety-two days, someone answers."
+  },
+  "synopsis": {
+    "ru": "Исследовательская станция «Небула» пропала без связи через двадцать девять лет работы. Спасательная экспедиция «Фотон-9» вышла на орбиту — и разбилась о стыковочное кольцо. Инженер Кай Реннер остался один среди мёртвых коридоров. Единственный живой голос здесь принадлежит станционному интеллекту АРИИ, которая помнит меньше, чем должна. Чтобы уйти, Каю нужно понять, почему станция до сих пор передаёт сигнал — и кто его составляет.",
+    "en": "Research station NEBULA went dark after twenty-nine years of operation. The rescue expedition Photon-9 reached orbit — and broke apart against the docking ring. Engineer Kai Renner is left alone in dead corridors. The only living voice belongs to the station intelligence ARIA, who remembers less than she should. To leave, Kai must understand why the station is still transmitting — and who is composing the signal."
+  },
+  "facts": [
+    {
+      "label": {
+        "ru": "Жанр",
+        "en": "Genre"
+      },
+      "value": {
+        "ru": "Атмосферное sci-fi приключение, 2.5D",
+        "en": "Atmospheric sci-fi adventure, 2.5D"
+      }
+    },
+    {
+      "label": {
+        "ru": "Длина",
+        "en": "Length"
+      },
+      "value": {
+        "ru": "60–120 минут",
+        "en": "60–120 minutes"
+      }
+    },
+    {
+      "label": {
+        "ru": "Платформа",
+        "en": "Platform"
+      },
+      "value": {
+        "ru": "Windows x64 (Godot 4.7)",
+        "en": "Windows x64 (Godot 4.7)"
+      }
+    },
+    {
+      "label": {
+        "ru": "Режим",
+        "en": "Mode"
+      },
+      "value": {
+        "ru": "Одиночная игра",
+        "en": "Single player"
+      }
+    },
+    {
+      "label": {
+        "ru": "Состояние",
+        "en": "Status"
+      },
+      "value": {
+        "ru": "Кандидат в релиз, локально",
+        "en": "Release candidate, local only"
+      }
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "exploration",
+      "icon": "compass",
+      "title": {
+        "ru": "Исследование станции",
+        "en": "Station exploration"
+      },
+      "body": {
+        "ru": "Трёхмерные отсеки с фиксированной кинематографичной камерой. Каждый коридор читается как продолжение предыдущего: световые маркеры, следы экипажа, работающие и мёртвые системы.",
+        "en": "Three-dimensional compartments under a fixed cinematic camera. Every corridor reads as a continuation of the last: light markers, crew traces, systems alive and dead."
+      }
+    },
+    {
+      "id": "echo-pulse",
+      "icon": "pulse",
+      "title": {
+        "ru": "Эхо-импульс",
+        "en": "Echo Pulse"
+      },
+      "body": {
+        "ru": "Кай выпускает короткий энергетический импульс. На четыре секунды пространство проявляет скрытые объекты, энергетические трассы и запечатанные воспоминания. Заряд ограничен, восстановление — у резонансных узлов станции.",
+        "en": "Kai releases a short energy pulse. For four seconds the space reveals hidden objects, energy paths and sealed memories. Charge is limited; it recharges at the station's resonance nodes."
+      }
+    },
+    {
+      "id": "puzzles",
+      "icon": "circuit",
+      "title": {
+        "ru": "Системные головоломки",
+        "en": "Systems puzzles"
+      },
+      "body": {
+        "ru": "Восемь интерактивных задач: маршрутизация питания, коды доступа, калибровка частот, спектр роста, сеть клапанов, плетение памяти, выравнивание антенной решётки и резонансная синхронизация.",
+        "en": "Eight interactive problems: power routing, access codes, frequency calibration, growth spectrum, valve network, memory weave, array alignment and resonance sync."
+      }
+    },
+    {
+      "id": "memory",
+      "icon": "wave",
+      "title": {
+        "ru": "Память как материал",
+        "en": "Memory as material"
+      },
+      "body": {
+        "ru": "Аудиозаписи, терминалы и визуальные эхо-фрагменты складываются в историю экипажа. Журнал связывает находки в хронологию, а не в список предметов.",
+        "en": "Audio logs, terminals and visual echo fragments assemble the crew's history. The journal links findings into a chronology rather than an item list."
+      }
+    },
+    {
+      "id": "choices",
+      "icon": "branch",
+      "title": {
+        "ru": "Финальный выбор",
+        "en": "The final choice"
+      },
+      "body": {
+        "ru": "Финал не оценивает игрока. Он спрашивает, что делать с сигналом, который семнадцать лет держал станцию живой, — и с памятью, из которой он состоит.",
+        "en": "The ending does not grade the player. It asks what to do with a signal that kept the station alive for seventeen years — and with the memory it is made of."
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "order": 1,
+      "name": {
+        "ru": "Глава I — Стыковочное кольцо",
+        "en": "Chapter I — Docking Ring"
+      },
+      "codename": "docking-ring",
+      "palette": [
+        "#0b1a2a",
+        "#1f4f63",
+        "#63d6c4",
+        "#f2b544"
+      ],
+      "summary": {
+        "ru": "Кай приходит в себя в разгерметизированном стыковочном узле. Кольцо обесточено, шлюзы заперты, аварийные огни работают от последнего резерва. Первые шаги, первый терминал, первое эхо — и первая запись, в которой голос Веры Солнцевой называет Кая по имени за семнадцать лет до его прибытия.",
+        "en": "Kai wakes in a decompressed docking node. The ring is powerless, airlocks are sealed, emergency lights run on the last reserve. First steps, first terminal, first echo — and a first recording in which Vera Solntseva's voice names Kai seventeen years before he arrived."
+      },
+      "beats": [
+        {
+          "ru": "Восстановить питание кольца",
+          "en": "Restore ring power"
+        },
+        {
+          "ru": "Открыть внутренний шлюз",
+          "en": "Open the inner airlock"
+        },
+        {
+          "ru": "Найти первый терминал экипажа",
+          "en": "Find the first crew terminal"
+        },
+        {
+          "ru": "Пережить первое эхо",
+          "en": "Survive the first echo"
+        }
+      ],
+      "locations": [
+        "dock-a",
+        "ring-corridor",
+        "locker-bay"
+      ],
+      "puzzles": [
+        "power-routing",
+        "airlock-code",
+        "echo-calibration"
+      ],
+      "duration": {
+        "ru": "20–30 минут",
+        "en": "20–30 minutes"
+      }
+    },
+    {
+      "id": "chapter-2",
+      "order": 2,
+      "name": {
+        "ru": "Глава II — Гидропоника",
+        "en": "Chapter II — Hydroponics Sector"
+      },
+      "codename": "hydroponics",
+      "palette": [
+        "#07160f",
+        "#1d4a2c",
+        "#8fe36a",
+        "#d9c86b"
+      ],
+      "summary": {
+        "ru": "Сектор, который должен был умереть первым, до сих пор жив: лампы горят, вода идёт, растения пережили экипаж. Надежда Орлова оставила здесь систему, которая поддерживает жизнь без людей. Чтобы пройти дальше, Кай должен понять её логику — и признать, что станция сохранила больше, чем оборудование.",
+        "en": "The sector that should have died first is still alive: lamps burn, water flows, plants outlived the crew. Nadezhda Orlova left a system here that sustains life without people. To pass, Kai must understand its logic — and admit the station preserved more than equipment."
+      },
+      "beats": [
+        {
+          "ru": "Запустить контур жизнеобеспечения",
+          "en": "Start the life-support loop"
+        },
+        {
+          "ru": "Настроить спектр роста",
+          "en": "Tune the growth spectrum"
+        },
+        {
+          "ru": "Перераспределить воду",
+          "en": "Redistribute the water"
+        },
+        {
+          "ru": "Собрать фрагменты памяти экипажа",
+          "en": "Collect crew memory fragments"
+        }
+      ],
+      "locations": [
+        "hydro-atrium",
+        "grow-rows",
+        "seed-vault"
+      ],
+      "puzzles": [
+        "light-spectrum",
+        "irrigation-flow",
+        "memory-weave"
+      ],
+      "duration": {
+        "ru": "25–35 минут",
+        "en": "25–35 minutes"
+      }
+    },
+    {
+      "id": "chapter-3",
+      "order": 3,
+      "name": {
+        "ru": "Глава III — Ядро сигнала",
+        "en": "Chapter III — Signal Core"
+      },
+      "codename": "signal-core",
+      "palette": [
+        "#0a0a18",
+        "#2b2350",
+        "#9c7bff",
+        "#ff7a59"
+      ],
+      "summary": {
+        "ru": "В центре станции — антенная решётка и установка «Мнемозина», записывавшая человеческую память в виде энергии. Здесь АРИЯ впервые говорит прямо. Здесь Кай узнаёт, кто настроил решётку на Землю, почему «Фотон-9» разбился и что именно продолжает выходить в эфир каждые девяносто два дня.",
+        "en": "At the station's heart sit the antenna array and Mnemosyne, the machine that recorded human memory as energy. Here ARIA speaks plainly for the first time. Here Kai learns who aimed the array at Earth, why Photon-9 broke apart, and what keeps transmitting every ninety-two days."
+      },
+      "beats": [
+        {
+          "ru": "Выровнять антенную решётку",
+          "en": "Align the antenna array"
+        },
+        {
+          "ru": "Синхронизировать резонанс",
+          "en": "Synchronise resonance"
+        },
+        {
+          "ru": "Поговорить с АРИЕЙ",
+          "en": "Talk to ARIA"
+        },
+        {
+          "ru": "Принять решение",
+          "en": "Make the choice"
+        }
+      ],
+      "locations": [
+        "core-approach",
+        "mnemosyne-hall",
+        "array-chamber"
+      ],
+      "puzzles": [
+        "array-alignment",
+        "resonance-sync"
+      ],
+      "duration": {
+        "ru": "25–35 минут",
+        "en": "25–35 minutes"
+      }
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "power-routing",
+      "chapter": "chapter-1",
+      "mechanic": "rotate-grid",
+      "title": {
+        "ru": "Маршрутизация питания",
+        "en": "Power routing"
+      },
+      "body": {
+        "ru": "Разверните шины распределителя, чтобы ток дошёл от резервного контура до шлюза.",
+        "en": "Rotate the distributor buses so current reaches the airlock from the reserve loop."
+      }
+    },
+    {
+      "id": "airlock-code",
+      "chapter": "chapter-1",
+      "mechanic": "sequence-entry",
+      "title": {
+        "ru": "Код шлюза",
+        "en": "Airlock code"
+      },
+      "body": {
+        "ru": "Четырёхзначный код разбит на цифры в записях экипажа.",
+        "en": "The four-digit code is split across crew records, one digit at a time."
+      }
+    },
+    {
+      "id": "echo-calibration",
+      "chapter": "chapter-1",
+      "mechanic": "sliders",
+      "title": {
+        "ru": "Калибровка эха",
+        "en": "Echo calibration"
+      },
+      "body": {
+        "ru": "Совместите три несущие частоты с резонансом кольца.",
+        "en": "Match three carrier frequencies to the ring resonance."
+      }
+    },
+    {
+      "id": "light-spectrum",
+      "chapter": "chapter-2",
+      "mechanic": "light-mix",
+      "title": {
+        "ru": "Спектр роста",
+        "en": "Growth spectrum"
+      },
+      "body": {
+        "ru": "Смешайте красный, зелёный и синий каналы в спектр, который разбудит семена.",
+        "en": "Mix red, green and blue into the spectrum that wakes the seeds."
+      }
+    },
+    {
+      "id": "irrigation-flow",
+      "chapter": "chapter-2",
+      "mechanic": "valve-network",
+      "title": {
+        "ru": "Сеть клапанов",
+        "en": "Valve network"
+      },
+      "body": {
+        "ru": "Переключайте клапаны так, чтобы вода дошла до всех грядок и не переполнила резерв.",
+        "en": "Toggle valves so water reaches every row without overflowing the reserve."
+      }
+    },
+    {
+      "id": "memory-weave",
+      "chapter": "chapter-2",
+      "mechanic": "sequence-match",
+      "title": {
+        "ru": "Плетение памяти",
+        "en": "Memory weave"
+      },
+      "body": {
+        "ru": "Повторите последовательность, которую АРИЯ собрала из фрагментов.",
+        "en": "Repeat the sequence ARIA assembled from fragments."
+      }
+    },
+    {
+      "id": "array-alignment",
+      "chapter": "chapter-3",
+      "mechanic": "rotate-rings",
+      "title": {
+        "ru": "Выравнивание решётки",
+        "en": "Array alignment"
+      },
+      "body": {
+        "ru": "Совместите кольца решётки по меткам фаз.",
+        "en": "Align the array rings by phase markers."
+      }
+    },
+    {
+      "id": "resonance-sync",
+      "chapter": "chapter-3",
+      "mechanic": "timing",
+      "title": {
+        "ru": "Резонансная синхронизация",
+        "en": "Resonance sync"
+      },
+      "body": {
+        "ru": "Попадите в такт пульсации ядра — три точных импульса.",
+        "en": "Hit the core's pulse — three precise impulses."
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "transmit",
+      "name": {
+        "ru": "Передать сигнал",
+        "en": "Transmit the signal"
+      },
+      "body": {
+        "ru": "Кай разворачивает решётку на Землю и оставляет станцию передавать. Память экипажа становится сообщением, которое уже нельзя отозвать.",
+        "en": "Kai turns the array to Earth and leaves the station transmitting. The crew's memory becomes a message that can no longer be recalled."
+      }
+    },
+    {
+      "id": "silence",
+      "name": {
+        "ru": "Заглушить",
+        "en": "Silence it"
+      },
+      "body": {
+        "ru": "Кай глушит решётку и уводит «Фотон-9» домой с пустыми руками. Станция замолкает навсегда, и никто не узнает, что она пыталась сказать.",
+        "en": "Kai silences the array and takes Photon-9 home empty-handed. The station goes quiet forever, and no one learns what it was trying to say."
+      }
+    },
+    {
+      "id": "stay",
+      "name": {
+        "ru": "Остаться",
+        "en": "Stay"
+      },
+      "body": {
+        "ru": "Кай остаётся с АРИЕЙ, чтобы вручную держать сигнал живым. Станция впервые за семнадцать лет получает смотрителя.",
+        "en": "Kai stays with ARIA to keep the signal alive by hand. For the first time in seventeen years, the station has a keeper."
+      }
+    }
+  ]
+}

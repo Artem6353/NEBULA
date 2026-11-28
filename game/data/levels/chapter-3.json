@@ -1,0 +1,272 @@
+{
+  "id": "chapter-3",
+  "title": {
+    "ru": "Глава III — Ядро сигнала",
+    "en": "Chapter III — The Signal Core"
+  },
+  "subtitle": {
+    "ru": "Кто-то всё ещё говорит.",
+    "en": "Someone is still speaking."
+  },
+  "ambience": "amb_core",
+  "objective": {
+    "ru": "Войти в ядро и решить, что делать с сигналом.",
+    "en": "Reach the core and decide what the signal becomes."
+  },
+  "palette": {
+    "sky": "#08060f",
+    "fog": "#04030a",
+    "accent": "#9c7bff"
+  },
+  "spawn": {
+    "x": -16,
+    "y": 1.4
+  },
+  "camera": {
+    "height": 3.6,
+    "distance": 14
+  },
+  "rooms": [
+    {
+      "id": "core-approach",
+      "x0": -20,
+      "x1": 12,
+      "kind": "approach",
+      "accent": "#9c7bff",
+      "ceiling": 7
+    },
+    {
+      "id": "mnemosyne-hall",
+      "x0": 12,
+      "x1": 42,
+      "kind": "hall",
+      "accent": "#9c7bff",
+      "ceiling": 8
+    },
+    {
+      "id": "array-chamber",
+      "x0": 42,
+      "x1": 72,
+      "kind": "array",
+      "accent": "#ff7a59",
+      "ceiling": 9
+    },
+    {
+      "id": "observation-deck",
+      "x0": 72,
+      "x1": 96,
+      "kind": "deck",
+      "accent": "#63d6c4",
+      "ceiling": 6
+    }
+  ],
+  "props": [
+    {
+      "module": "mod_pylon",
+      "x": -14,
+      "z": -2.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_pylon",
+      "x": -6,
+      "z": -2.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_terminal",
+      "x": -10,
+      "z": -1.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_antenna",
+      "x": 34,
+      "z": -3.4,
+      "rot": 0
+    },
+    {
+      "module": "mod_terminal",
+      "x": 22,
+      "z": -1.3,
+      "rot": 0
+    },
+    {
+      "module": "mod_pylon",
+      "x": 50,
+      "z": -2.4,
+      "rot": 0
+    },
+    {
+      "module": "mod_pylon",
+      "x": 58,
+      "z": -2.4,
+      "rot": 0
+    },
+    {
+      "module": "mod_glass",
+      "x": 86,
+      "z": -2.8,
+      "rot": 0
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-hall",
+      "x": 12,
+      "requires": "",
+      "label": {
+        "ru": "Зал «Мнемозины»",
+        "en": "Mnemosyne hall"
+      }
+    },
+    {
+      "id": "door-array",
+      "x": 42,
+      "requires": "array-alignment",
+      "label": {
+        "ru": "Антенная решётка",
+        "en": "Antenna array"
+      }
+    },
+    {
+      "id": "door-deck",
+      "x": 72,
+      "requires": "resonance-sync",
+      "label": {
+        "ru": "Смотровая палуба",
+        "en": "Observation deck"
+      }
+    }
+  ],
+  "interactables": [
+    {
+      "id": "term-11",
+      "type": "terminal",
+      "x": -10,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-11"
+    },
+    {
+      "id": "art-array-schematic",
+      "type": "artifact",
+      "x": -2,
+      "y": 1.1,
+      "z": -0.8,
+      "artifact": "array-schematic"
+    },
+    {
+      "id": "echo-node-3",
+      "type": "echo_node",
+      "x": 6,
+      "y": 1,
+      "z": -0.5
+    },
+    {
+      "id": "term-12",
+      "type": "terminal",
+      "x": 18,
+      "y": 1.2,
+      "z": -0.7,
+      "log": "log-12"
+    },
+    {
+      "id": "art-child-drawing",
+      "type": "artifact",
+      "x": 25,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "child-drawing"
+    },
+    {
+      "id": "puzzle-array",
+      "type": "puzzle",
+      "x": 34,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "array-alignment"
+    },
+    {
+      "id": "term-13",
+      "type": "terminal",
+      "x": 30,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-13"
+    },
+    {
+      "id": "art-signal-tape",
+      "type": "artifact",
+      "x": 47,
+      "y": 1.1,
+      "z": -0.8,
+      "artifact": "signal-tape"
+    },
+    {
+      "id": "puzzle-sync",
+      "type": "puzzle",
+      "x": 56,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "resonance-sync"
+    },
+    {
+      "id": "term-14",
+      "type": "terminal",
+      "x": 64,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-14"
+    },
+    {
+      "id": "art-maya-beacon",
+      "type": "artifact",
+      "x": 68,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "maya-beacon"
+    },
+    {
+      "id": "art-vera-notebook",
+      "type": "artifact",
+      "x": 80,
+      "y": 1.1,
+      "z": -0.8,
+      "artifact": "vera-notebook"
+    },
+    {
+      "id": "finale",
+      "type": "finale",
+      "x": 90,
+      "y": 1.2,
+      "z": -0.4,
+      "label": {
+        "ru": "Передатчик",
+        "en": "Transmitter"
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "core-note",
+      "x": -12,
+      "y": 1.4,
+      "text": {
+        "ru": "Здесь сигнал не записан. Он идёт прямо сейчас.",
+        "en": "The signal isn't recorded here. It is happening now."
+      },
+      "style": "note"
+    },
+    {
+      "id": "choice-note",
+      "x": 84,
+      "y": 1.4,
+      "text": {
+        "ru": "Передатчик ждёт. Решение за вами.",
+        "en": "The transmitter is waiting. The decision is yours."
+      },
+      "style": "chapter"
+    }
+  ]
+}

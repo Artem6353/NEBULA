@@ -1,0 +1,87 @@
+[
+  {
+    "id": "site-local-preview",
+    "date": "2026-11-28",
+    "tag": "project",
+    "title": {
+      "ru": "Сайт вселенной запущен в локальном превью",
+      "en": "Universe site running in local preview"
+    },
+    "excerpt": {
+      "ru": "Все шестнадцать страниц собираются статически, переключение RU/EN работает, сборка проходит без ошибок.",
+      "en": "All sixteen pages build statically, RU/EN switching works, and the build completes without errors."
+    },
+    "body": {
+      "ru": "Сайт NEBULA собирается локально на Next.js и использует те же данные, что и игра: главы, персонажи, локации, артефакты и энциклопедия берутся из единого каталога content/. Публичного домена у проекта пока нет — превью доступно только на локальной машине.",
+      "en": "The NEBULA site builds locally on Next.js and uses the same data as the game: chapters, characters, locations, artifacts and encyclopedia all come from the single content/ directory. The project has no public domain yet — the preview is available only on the local machine."
+    }
+  },
+  {
+    "id": "rc1-game-build",
+    "date": "2026-11-27",
+    "tag": "build",
+    "title": {
+      "ru": "Кандидат в релиз: сборка Windows x64",
+      "en": "Release candidate: Windows x64 build"
+    },
+    "excerpt": {
+      "ru": "Игра проходит headless-тесты и экспортируется в builds/windows. Публикация не выполнялась.",
+      "en": "The game passes headless tests and exports to builds/windows. No publishing took place."
+    },
+    "body": {
+      "ru": "Собран кандидат в релиз: три главы, восемь головоломок, система сохранений, настройки и локализация RU/EN. Сборка проверена запуском и тестами, но не распространяется: для публикации требуется отдельное решение владельца проекта.",
+      "en": "A release candidate has been produced: three chapters, eight puzzles, save system, settings and RU/EN localization. The build was verified by running it and by tests, but it is not distributed: publishing requires a separate decision from the project owner."
+    }
+  },
+  {
+    "id": "art-kit",
+    "date": "2026-11-26",
+    "tag": "art",
+    "title": {
+      "ru": "Модульный 3D-набор и 2D-спрайты",
+      "en": "Modular 3D kit and 2D sprites"
+    },
+    "excerpt": {
+      "ru": "Собраны оригинальные исходники: GIMP XCF для персонажа и интерфейса, Blender-модули станции с экспортом GLB.",
+      "en": "Original sources are in place: GIMP XCF for the character and UI, Blender station modules exported to GLB."
+    },
+    "body": {
+      "ru": "Станция собрана из повторно используемых модулей: стена, пол, потолочная балка, дверь, терминал, стойка, ящик и гидропоническая гряда. Персонаж нарисован в GIMP как spritesheet из отдельных слоёв, а не как один плоский PNG.",
+      "en": "The station is assembled from reusable modules: wall, floor, ceiling beam, door, terminal, pylon, crate and hydroponic row. The character is drawn in GIMP as a spritesheet from separate layers rather than one flat PNG."
+    }
+  },
+  {
+    "id": "puzzles-design",
+    "date": "2026-11-24",
+    "tag": "design",
+    "title": {
+      "ru": "Восемь головоломок: от схемы к игре",
+      "en": "Eight puzzles: from diagram to game"
+    },
+    "excerpt": {
+      "ru": "Каждая головоломка имеет читаемую обратную связь, ограничение и связь с сюжетом главы.",
+      "en": "Each puzzle has readable feedback, a constraint, and a link to its chapter's story."
+    },
+    "body": {
+      "ru": "Маршрутизация питания, код шлюза, калибровка эха, спектр роста, сеть клапанов, плетение памяти, выравнивание решётки и резонансная синхронизация реализованы как отдельные сцены с общим контрактом: показать состояние, дать подсказку, сообщить об успехе, вернуть управление.",
+      "en": "Power routing, airlock code, echo calibration, growth spectrum, valve network, memory weave, array alignment and resonance sync are implemented as separate scenes with a shared contract: show state, offer a hint, report success, return control."
+    }
+  },
+  {
+    "id": "data-layer",
+    "date": "2026-11-20",
+    "tag": "engineering",
+    "title": {
+      "ru": "Единый источник контента",
+      "en": "Single source of content"
+    },
+    "excerpt": {
+      "ru": "Игра и сайт читают одни и те же JSON-файлы; синхронизация выполняется скриптом и проверяется в тестах.",
+      "en": "The game and the site read the same JSON files; synchronisation runs by script and is checked in tests."
+    },
+    "body": {
+      "ru": "Контент вынесен в каталог content/ и копируется в game/data и web/content скриптом tools/sync-content.mjs. Тест целостности проверяет, что ссылки между главами, локациями, головоломками и записями не битые.",
+      "en": "Content lives in content/ and is copied into game/data and web/content by tools/sync-content.mjs. An integrity test checks that references between chapters, locations, puzzles and logs are not broken."
+    }
+  }
+]

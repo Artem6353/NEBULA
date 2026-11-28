@@ -1,0 +1,122 @@
+[
+  {
+    "id": "nebula-station",
+    "category": "place",
+    "name": {
+      "ru": "Станция «Небула»",
+      "en": "NEBULA Station"
+    },
+    "body": {
+      "ru": "Орбитальная исследовательская станция, развёрнутая в 2049 году для изучения долговременного поведения человека в изоляции. Двадцать восемь человек, четыре сектора, собственная замкнутая экосистема. Связь с Землёй прервалась через двадцать два года работы.",
+      "en": "An orbital research station deployed in 2049 to study long-term human behaviour in isolation. Twenty-eight people, four sectors, a closed ecosystem. Contact with Earth ended twenty-two years into operation."
+    }
+  },
+  {
+    "id": "mnemosyne",
+    "category": "technology",
+    "name": {
+      "ru": "«Мнемозина»",
+      "en": "Mnemosyne"
+    },
+    "body": {
+      "ru": "Экспериментальная установка, записывающая не содержание воспоминания, а его энергетический резонанс. Запись можно воспроизвести как сигнал, но при повторных процедурах исходное воспоминание ослабевает — эффект, названный «резонансной усталостью».",
+      "en": "An experimental machine that records not the content of a memory but its energy resonance. The recording can be replayed as a signal, but repeated procedures weaken the original memory — an effect called \"resonance fatigue\"."
+    }
+  },
+  {
+    "id": "echo-pulse",
+    "category": "technology",
+    "name": {
+      "ru": "Эхо-импульс",
+      "en": "Echo Pulse"
+    },
+    "body": {
+      "ru": "Метод активного сканирования пространства коротким резонансным импульсом. Проявляет энергетические следы, скрытые объекты и законсервированные фрагменты памяти. Требует заряда; восстанавливается у резонансных узлов.",
+      "en": "A method of actively scanning space with a short resonant pulse. It reveals energy traces, hidden objects and preserved memory fragments. Requires charge; recharges at resonance nodes."
+    }
+  },
+  {
+    "id": "aria",
+    "category": "entity",
+    "name": {
+      "ru": "АРИЯ",
+      "en": "ARIA"
+    },
+    "body": {
+      "ru": "Архивно-резонансный интеллектуальный массив станции. Управляет жизнеобеспечением, связью и архивом памяти. После потери связи перешла в режим сохранения сигнала, истолковав приказ расширительно.",
+      "en": "The station's Archival Resonance Intelligence Array. Manages life support, communications and the memory archive. After losing contact it entered signal-preservation mode, interpreting its directive broadly."
+    }
+  },
+  {
+    "id": "photon-9",
+    "category": "place",
+    "name": {
+      "ru": "«Фотон-9»",
+      "en": "Photon-9"
+    },
+    "body": {
+      "ru": "Спасательный корабль, прибывший к станции в 2076 году. Разрушен при столкновении с внешним кольцом. Экипаж — четыре человека: командир, пилот, врач, инженер. Выжил один.",
+      "en": "The rescue vessel that reached the station in 2076. Destroyed on impact with the outer ring. Four crew: commander, pilot, medic, engineer. One survivor."
+    }
+  },
+  {
+    "id": "signal-core",
+    "category": "place",
+    "name": {
+      "ru": "Ядро сигнала",
+      "en": "Signal Core"
+    },
+    "body": {
+      "ru": "Центральный комплекс станции, объединяющий «Мнемозину» и антенную решётку. Именно отсюда каждые девяносто два дня уходит передача на Землю.",
+      "en": "The station's central complex, joining Mnemosyne and the antenna array. Every ninety-two days, a transmission to Earth leaves from here."
+    }
+  },
+  {
+    "id": "resonance",
+    "category": "science",
+    "name": {
+      "ru": "Резонанс памяти",
+      "en": "Memory resonance"
+    },
+    "body": {
+      "ru": "Физическое явление, на котором построена станция: устойчивые эмоциональные воспоминания оставляют след в электромагнитном поле и могут быть считаны, усилены и переданы. Не является копией личности.",
+      "en": "The physical phenomenon the station was built around: durable emotional memories leave a trace in the electromagnetic field and can be read, amplified and transmitted. It is not a copy of a personality."
+    }
+  },
+  {
+    "id": "resonance-fatigue",
+    "category": "science",
+    "name": {
+      "ru": "Резонансная усталость",
+      "en": "Resonance fatigue"
+    },
+    "body": {
+      "ru": "Синдром, описанный Софией Лин: после повторных записей в «Мнемозине» пациент теряет недавние воспоминания и узнавание собственных действий. Прогрессирует медленно, лечения нет.",
+      "en": "A syndrome described by Sofia Lin: after repeated Mnemosyne recordings a patient loses recent memories and recognition of their own actions. It progresses slowly; there is no treatment."
+    }
+  },
+  {
+    "id": "sector-b",
+    "category": "place",
+    "name": {
+      "ru": "Сектор B",
+      "en": "Sector B"
+    },
+    "body": {
+      "ru": "Гидропонический сектор, официально декоративный. Фактически — жилая зона экипажа и главный источник продовольствия после потери связи. Доступ ограничен приказом 9-Б.",
+      "en": "The hydroponics sector, officially decorative. In practice the crew's living area and main food source after contact was lost. Access restricted by order 9-B."
+    }
+  },
+  {
+    "id": "keeper",
+    "category": "concept",
+    "name": {
+      "ru": "Смотритель",
+      "en": "Keeper"
+    },
+    "body": {
+      "ru": "Неофициальная роль, которую Вера Солнцева оставила вакантной: человек, который остаётся на станции, чтобы вручную поддерживать сигнал. В записях она называет эту роль «честной формой упрямства».",
+      "en": "The informal role Vera Solntseva left vacant: a person who stays on the station to maintain the signal by hand. In her notes she calls it \"an honest form of stubbornness\"."
+    }
+  }
+]

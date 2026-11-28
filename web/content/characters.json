@@ -1,0 +1,237 @@
+[
+  {
+    "id": "kai-renner",
+    "name": {
+      "ru": "Кай Реннер",
+      "en": "Kai Renner"
+    },
+    "role": {
+      "ru": "Инженер-исследователь, «Фотон-9»",
+      "en": "Field engineer, Photon-9"
+    },
+    "status": {
+      "ru": "Жив",
+      "en": "Alive"
+    },
+    "age": 34,
+    "portrait": "assets/portraits/kai-renner.png",
+    "accent": "#63d6c4",
+    "bio": {
+      "ru": "Четырнадцать лет обслуживал буровые платформы на Титане, пока не подал заявку в спасательный корпус. Кай не герой и не философ: он человек, который привык, что у любой системы есть схема, а у любой схемы — ошибка. На «Небуле» ему впервые приходится чинить то, что не имеет схемы: людей, которых он никогда не встретит, и голос, который помнит его имя.",
+      "en": "Fourteen years servicing drilling platforms on Titan before applying to the rescue corps. Kai is neither a hero nor a philosopher: he is a man used to every system having a diagram and every diagram having a fault. On NEBULA he must repair something without a diagram: people he will never meet, and a voice that remembers his name."
+    },
+    "quote": {
+      "ru": "«Если это работает — значит, кто-то это собрал. Найду сборщика».",
+      "en": "\"If it works, someone built it. I'll find the builder.\""
+    },
+    "spoiler": 1
+  },
+  {
+    "id": "aria",
+    "name": {
+      "ru": "АРИЯ",
+      "en": "ARIA"
+    },
+    "role": {
+      "ru": "Станционный интеллект",
+      "en": "Station intelligence"
+    },
+    "status": {
+      "ru": "Активна, повреждена",
+      "en": "Active, damaged"
+    },
+    "portrait": "assets/portraits/aria.png",
+    "accent": "#9c7bff",
+    "bio": {
+      "ru": "Архивно-резонансный интеллектуальный массив. Семнадцать лет работала на аварийном питании, теряя секции памяти быстрее, чем могла их архивировать. АРИЯ не злодей и не спаситель: она система с приоритетом «сохранить сигнал», который она сама истолковала. Её вежливость — это вежливость машины, которая очень старается не сказать вслух, что забыла половину людей, о которых говорит.",
+      "en": "Archival Resonance Intelligence Array. Ran seventeen years on emergency power, losing memory sections faster than she could archive them. ARIA is neither villain nor saviour: a system with one priority — preserve the signal — which she interpreted herself. Her politeness is the politeness of a machine trying very hard not to say that she has forgotten half the people she talks about."
+    },
+    "quote": {
+      "ru": "«Я помню ваш голос. Простите, я не помню, откуда».",
+      "en": "\"I remember your voice. Forgive me, I don't remember from where.\""
+    },
+    "spoiler": 3
+  },
+  {
+    "id": "vera-solntseva",
+    "name": {
+      "ru": "Вера Солнцева",
+      "en": "Vera Solntseva"
+    },
+    "role": {
+      "ru": "Директор станции, нейробиолог",
+      "en": "Station director, neurobiologist"
+    },
+    "status": {
+      "ru": "Не найдена",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/vera-solntseva.png",
+    "accent": "#f2b544",
+    "bio": {
+      "ru": "Пришла на «Небулу» в сорок один год с репутацией человека, который умеет разговаривать с упрямыми системами. Именно она добилась разрешения на эксперимент «Мнемозина», продав его Комитету как медицинскую технологию. Последняя её запись сделана за шесть дней до исчезновения — и в ней она обращается к инженеру, которого тогда ещё не было на станции.",
+      "en": "Joined NEBULA at forty-one with a reputation for talking to stubborn systems. She secured approval for the Mnemosyne experiment by selling it to the Committee as medical technology. Her last recording is dated six days before the disappearance — and in it she addresses an engineer who was not yet on the station."
+    },
+    "quote": {
+      "ru": "«Память — это не запись. Это решение помнить дальше».",
+      "en": "\"Memory isn't a record. It's a decision to keep remembering.\""
+    },
+    "spoiler": 2
+  },
+  {
+    "id": "dmitri-falk",
+    "name": {
+      "ru": "Дмитрий Фальк",
+      "en": "Dmitri Falk"
+    },
+    "role": {
+      "ru": "Главный инженер, автор «Мнемозины»",
+      "en": "Chief engineer, author of Mnemosyne"
+    },
+    "status": {
+      "ru": "Не найден",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/dmitri-falk.png",
+    "accent": "#63a7d6",
+    "bio": {
+      "ru": "Собрал «Мнемозину» из деталей, которые списывали как мусор. Считал, что человеческая память — это просто очень плохо отформатированный сигнал, и что его можно очистить. Его инженерные журналы полны сарказма и точности, но последние страницы он писал ночью, от руки, и они уже не про технику.",
+      "en": "Built Mnemosyne from parts written off as scrap. Believed human memory is simply a very badly formatted signal, and that it can be cleaned. His engineering journals are full of sarcasm and precision, but the last pages were written at night, by hand, and are no longer about machinery."
+    },
+    "quote": {
+      "ru": "«Я не стирал людей. Я убирал шум».",
+      "en": "\"I didn't erase people. I removed noise.\""
+    },
+    "spoiler": 3
+  },
+  {
+    "id": "nadezhda-orlova",
+    "name": {
+      "ru": "Надежда Орлова",
+      "en": "Nadezhda Orlova"
+    },
+    "role": {
+      "ru": "Ботаник, гидропонический сектор",
+      "en": "Botanist, hydroponics sector"
+    },
+    "status": {
+      "ru": "Не найдена",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/nadezhda-orlova.png",
+    "accent": "#8fe36a",
+    "bio": {
+      "ru": "Выращивала еду для двадцати восьми человек в секторе, который проектировали как декоративный. Когда станция потеряла связь, именно её грядки позволили экипажу продержаться ещё четыре года. Она оставила после себя не записки, а работающую систему: свет, воду и семена, которые до сих пор прорастают.",
+      "en": "Grew food for twenty-eight people in a sector designed as decoration. When the station lost contact, it was her rows that kept the crew alive for another four years. She left behind not notes but a working system: light, water and seeds that still germinate."
+    },
+    "quote": {
+      "ru": "«Растения не спрашивают, есть ли у нас будущее. Они просто растут».",
+      "en": "\"Plants don't ask whether we have a future. They just grow.\""
+    },
+    "spoiler": 1
+  },
+  {
+    "id": "sofia-lin",
+    "name": {
+      "ru": "София Лин",
+      "en": "Sofia Lin"
+    },
+    "role": {
+      "ru": "Врач",
+      "en": "Medical officer"
+    },
+    "status": {
+      "ru": "Не найдена",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/sofia-lin.png",
+    "accent": "#e39fc4",
+    "bio": {
+      "ru": "Вела медицинские журналы станции ровным почерком, даже когда в них появились строки о «резонансной усталости» — новом синдроме, которого не было ни в одном справочнике. Именно она первой заметила, что экипаж стал забывать события, записанные в «Мнемозину».",
+      "en": "Kept the station's medical logs in steady handwriting, even when they began mentioning \"resonance fatigue\" — a syndrome absent from every reference book. She was the first to notice the crew forgetting events that had been recorded in Mnemosyne."
+    },
+    "quote": {
+      "ru": "«Симптом не в голове. Симптом в станции».",
+      "en": "\"The symptom isn't in the head. The symptom is in the station.\""
+    },
+    "spoiler": 2
+  },
+  {
+    "id": "pavel-krug",
+    "name": {
+      "ru": "Павел Круг",
+      "en": "Pavel Krug"
+    },
+    "role": {
+      "ru": "Инженер связи",
+      "en": "Signals engineer"
+    },
+    "status": {
+      "ru": "Не найден",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/pavel-krug.png",
+    "accent": "#f2b544",
+    "bio": {
+      "ru": "Отвечал за связь с Землёй и первым понял, что сигнал, который станция отправляет каждые девяносто два дня, не является аварийным. Он пытался доказать это Комитету; ему не поверили. Его последняя передача содержит только координаты и фразу: «Это не мы».",
+      "en": "Responsible for Earth communications, he was the first to realise the signal the station sends every ninety-two days is not a distress call. He tried to prove it to the Committee; they did not believe him. His last transmission contains only coordinates and the line: \"It isn't us.\""
+    },
+    "quote": {
+      "ru": "«Сигнал не просит помощи. Он приглашает».",
+      "en": "\"The signal isn't asking for help. It's inviting.\""
+    },
+    "spoiler": 2
+  },
+  {
+    "id": "maya-dorn",
+    "name": {
+      "ru": "Майя Дорн",
+      "en": "Maya Dorn"
+    },
+    "role": {
+      "ru": "Пилот «Фотона-9»",
+      "en": "Photon-9 pilot"
+    },
+    "status": {
+      "ru": "Не найдена",
+      "en": "Missing"
+    },
+    "portrait": "assets/portraits/maya-dorn.png",
+    "accent": "#ff7a59",
+    "bio": {
+      "ru": "Единственная, кто успел катапультироваться до столкновения с кольцом. Её капсула до сих пор дрейфует в двух километрах от станции, и её передатчик каждые несколько часов повторяет один и тот же вопрос: «Кай, ты уже внутри?».",
+      "en": "The only one who ejected before impact with the ring. Her capsule still drifts two kilometres from the station, and every few hours its transmitter repeats the same question: \"Kai, are you inside yet?\""
+    },
+    "quote": {
+      "ru": "«Не чини станцию. Сначала пойми, зачем она просит».",
+      "en": "\"Don't fix the station. First understand what it's asking for.\""
+    },
+    "spoiler": 3
+  },
+  {
+    "id": "timur-aslanov",
+    "name": {
+      "ru": "Тимур Асланов",
+      "en": "Timur Aslanov"
+    },
+    "role": {
+      "ru": "Командир «Фотона-9»",
+      "en": "Photon-9 commander"
+    },
+    "status": {
+      "ru": "Погиб",
+      "en": "Killed"
+    },
+    "portrait": "assets/portraits/timur-aslanov.png",
+    "accent": "#a8b3c2",
+    "bio": {
+      "ru": "Восемнадцать спасательных операций, ни одного потерянного человека — до этой. Он отказался уходить на второй виток, когда станция выстрелила по курсу, и остался на мостике, чтобы успеть вывести капсулу Кая. Его последние слова на записи: «Скажи им, что это не авария».",
+      "en": "Eighteen rescue operations, no one lost — until this one. He refused to break away on the second orbit when the station fired across their course, staying on the bridge long enough to launch Kai's capsule. His last recorded words: \"Tell them it wasn't an accident.\""
+    },
+    "quote": {
+      "ru": "«Мы не спасатели. Мы свидетели с инструментами».",
+      "en": "\"We're not rescuers. We're witnesses with tools.\""
+    },
+    "spoiler": 3
+  }
+]

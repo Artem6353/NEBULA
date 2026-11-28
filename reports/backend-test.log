@@ -1,0 +1,30 @@
+﻿
+> nebula-backend@0.9.0-rc1 test
+> node --test tests/api.test.mjs tests/schema.test.mjs
+
+✔ health reports an empty feed (42.5982ms)
+✔ post validation rejects short fields (6.7253ms)
+✔ new posts stay pending until moderation (18.9197ms)
+✔ reports require a real post and are rate-limited per reporter (6.5239ms)
+✔ feedback validates rating and accepts a complete report (4.0551ms)
+✔ newsletter is idempotent and never enumerates addresses (5.9267ms)
+✔ CORS and method handling are explicit (4.072ms)
+✔ oversized payloads are refused without crashing the process (3.0803ms)
+✔ unknown routes are JSON 404 (1.334ms)
+✔ migration enables RLS on all public tables (2233.5222ms)
+✔ anonymous visitors cannot write community posts (4.3968ms)
+✔ authors can create pending posts, but cannot spoof or self-approve (13.2918ms)
+✔ pending posts stay private; approval exposes them to anon (4.9729ms)
+✔ profiles are publicly readable and owner-writable (7.451ms)
+✔ cloud saves are isolated per user (7.3322ms)
+✔ feedback and newsletter accept anonymous writes but expose no reads (10.801ms)
+✔ reports are owner-scoped and unique per post (8.5099ms)
+✔ updated_at trigger touches edited rows (33.7226ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2627.7783

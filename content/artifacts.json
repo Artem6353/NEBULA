@@ -1,0 +1,230 @@
+[
+  {
+    "id": "crew-tag-falk",
+    "name": {
+      "ru": "Жетон Фалька",
+      "en": "Falk's crew tag"
+    },
+    "type": "personal",
+    "chapter": "chapter-1",
+    "location": "locker-bay",
+    "icon": "tag",
+    "body": {
+      "ru": "Тонкая пластина с именем «Д. ФАЛЬК» и должностью «ГЛ. ИНЖЕНЕР». Поцарапана так, будто её долго носили в кармане с инструментами.",
+      "en": "A thin plate reading \"D. FALK\" and \"CHIEF ENGINEER\". Scratched as if carried in a tool pocket for years."
+    },
+    "journal": {
+      "ru": "Фальк не носил жетон на шее, как остальные. Он держал его в кармане — рядом с отверткой.",
+      "en": "Falk didn't wear his tag around his neck like the others. He kept it in a pocket, next to a screwdriver."
+    }
+  },
+  {
+    "id": "ring-manifest",
+    "name": {
+      "ru": "Манифест кольца",
+      "en": "Ring manifest"
+    },
+    "type": "document",
+    "chapter": "chapter-1",
+    "location": "dock-a",
+    "icon": "document",
+    "body": {
+      "ru": "Распечатка списка прибывших: двадцать восемь человек, четырнадцать тонн оборудования, одна строка, закрашенная маркером.",
+      "en": "A printout of arrivals: twenty-eight people, fourteen tonnes of equipment, one line blacked out with a marker."
+    },
+    "journal": {
+      "ru": "Двадцать восьмой пассажир в манифесте закрашен. Но в шкафном отсеке двадцать восемь шкафчиков.",
+      "en": "The twenty-eighth passenger is blacked out. But the locker bay has twenty-eight lockers."
+    }
+  },
+  {
+    "id": "echo-fork",
+    "name": {
+      "ru": "Эхо-вилка",
+      "en": "Echo fork"
+    },
+    "type": "tool",
+    "chapter": "chapter-1",
+    "location": "ring-corridor",
+    "icon": "fork",
+    "body": {
+      "ru": "Камертон из сплава, который вибрирует в присутствии записанной памяти. Фальк собрал его из деталей «Мнемозины», чтобы «слышать, где стена врёт».",
+      "en": "A tuning fork of an alloy that vibrates near recorded memory. Falk built it from Mnemosyne parts to \"hear where the wall is lying\"."
+    },
+    "journal": {
+      "ru": "Вилка дрожит у вентиляционных решёток. За ними — пустота, а не кабели.",
+      "en": "The fork trembles near vent grilles. Behind them is emptiness, not cabling."
+    }
+  },
+  {
+    "id": "seed-case",
+    "name": {
+      "ru": "Семенной контейнер",
+      "en": "Seed container"
+    },
+    "type": "sample",
+    "chapter": "chapter-2",
+    "location": "grow-rows",
+    "icon": "seed",
+    "body": {
+      "ru": "Шестнадцать герметичных пробирок с земными семенами. На крышке — аккуратная надпись: «Дом. Не вскрывать до возвращения».",
+      "en": "Sixteen sealed vials of Earth seeds. On the lid, neat handwriting: \"Home. Do not open until return\"."
+    },
+    "journal": {
+      "ru": "Орлова подписала контейнер словом «дом», а не «образец».",
+      "en": "Orlova labelled the container \"home\", not \"sample\"."
+    }
+  },
+  {
+    "id": "hydro-key",
+    "name": {
+      "ru": "Ключ гидропоники",
+      "en": "Hydroponics key"
+    },
+    "type": "key",
+    "chapter": "chapter-2",
+    "location": "hydro-atrium",
+    "icon": "key",
+    "body": {
+      "ru": "Механический ключ с биркой «СЕКТОР B — ТОЛЬКО СВОИ». Ключ до сих пор смазан.",
+      "en": "A mechanical key tagged \"SECTOR B — FAMILY ONLY\". Still oiled."
+    },
+    "journal": {
+      "ru": "«Только свои» — значит, экипаж считал этот сектор личным, а не рабочим.",
+      "en": "\"Family only\" — the crew treated this sector as personal, not operational."
+    }
+  },
+  {
+    "id": "mnemosyne-shard",
+    "name": {
+      "ru": "Осколок «Мнемозины»",
+      "en": "Mnemosyne shard"
+    },
+    "type": "relic",
+    "chapter": "chapter-2",
+    "location": "seed-vault",
+    "icon": "shard",
+    "body": {
+      "ru": "Кусок резонирующего стекла из сердечника установки. Внутри медленно движется свет, который не является отражением.",
+      "en": "A piece of resonating glass from the machine's core. Light moves slowly inside it that is not a reflection."
+    },
+    "journal": {
+      "ru": "Осколок тёплый. В нём двадцать восемь световых точек — по одной на каждого.",
+      "en": "The shard is warm. It holds twenty-eight points of light — one per person."
+    }
+  },
+  {
+    "id": "lin-medlog",
+    "name": {
+      "ru": "Медицинский журнал Лин",
+      "en": "Lin's medical log"
+    },
+    "type": "document",
+    "chapter": "chapter-2",
+    "location": "seed-vault",
+    "icon": "document",
+    "body": {
+      "ru": "Записи о «резонансной усталости»: головокружение, выпадение недавних воспоминаний, спутанность речи. Все пациенты проходили процедуру в «Мнемозине».",
+      "en": "Notes on \"resonance fatigue\": dizziness, loss of recent memories, slurred speech. Every patient had undergone a Mnemosyne procedure."
+    },
+    "journal": {
+      "ru": "Лин писала одно и то же трижды: «Симптом не в голове. Симптом в станции».",
+      "en": "Lin wrote the same line three times: \"The symptom isn't in the head. The symptom is in the station.\""
+    }
+  },
+  {
+    "id": "array-schematic",
+    "name": {
+      "ru": "Схема решётки",
+      "en": "Array schematic"
+    },
+    "type": "document",
+    "chapter": "chapter-3",
+    "location": "core-approach",
+    "icon": "document",
+    "body": {
+      "ru": "Технический чертёж антенной решётки с ручной правкой: фазовые метки сдвинуты на 11 градусов. Подпись: «Так слышно лучше. — В.С.»",
+      "en": "A technical drawing of the array with a hand correction: phase markers shifted by 11 degrees. Signed: \"It hears better this way. — V.S.\""
+    },
+    "journal": {
+      "ru": "Вера сдвинула решётку сама. Это не авария и не ошибка расчёта.",
+      "en": "Vera shifted the array herself. Not an accident, not a calculation error."
+    }
+  },
+  {
+    "id": "child-drawing",
+    "name": {
+      "ru": "Детский рисунок",
+      "en": "Child's drawing"
+    },
+    "type": "personal",
+    "chapter": "chapter-1",
+    "location": "locker-bay",
+    "icon": "drawing",
+    "body": {
+      "ru": "Станция, нарисованная цветными карандашами, с двадцатью восемью палочками у иллюминатора и подписью «наш дом».",
+      "en": "The station drawn in coloured pencil, with twenty-eight stick figures at the window, captioned \"our home\"."
+    },
+    "journal": {
+      "ru": "На «Небуле» не было детей по манифесту. Значит, манифест врёт или ребёнок родился здесь.",
+      "en": "No children appear on the manifest. So the manifest is lying, or a child was born here."
+    }
+  },
+  {
+    "id": "signal-tape",
+    "name": {
+      "ru": "Лента сигнала",
+      "en": "Signal tape"
+    },
+    "type": "record",
+    "chapter": "chapter-3",
+    "location": "mnemosyne-hall",
+    "icon": "tape",
+    "body": {
+      "ru": "Физическая лента с последней передачей станции на Землю. Длительность — девяносто две секунды. Внутри — голоса, наложенные друг на друга.",
+      "en": "A physical tape of the station's last transmission to Earth. Duration: ninety-two seconds. Inside: voices layered over one another."
+    },
+    "journal": {
+      "ru": "Девяносто два дня между передачами. Девяносто две секунды в передаче. Кто-то любил симметрию.",
+      "en": "Ninety-two days between transmissions. Ninety-two seconds in each. Someone loved symmetry."
+    }
+  },
+  {
+    "id": "maya-beacon",
+    "name": {
+      "ru": "Маяк Майи",
+      "en": "Maya's beacon"
+    },
+    "type": "signal",
+    "chapter": "chapter-3",
+    "location": "observation-deck",
+    "icon": "beacon",
+    "body": {
+      "ru": "Аварийный маяк спасательной капсулы. Передаёт короткий вопрос каждые шесть часов, но питание на исходе.",
+      "en": "The emergency beacon of the rescue capsule. It asks a short question every six hours, but power is nearly gone."
+    },
+    "journal": {
+      "ru": "«Кай, ты уже внутри?» — она не спрашивает, живой ли он. Она спрашивает, внутри ли он.",
+      "en": "\"Kai, are you inside yet?\" — she doesn't ask if he's alive. She asks if he's inside."
+    }
+  },
+  {
+    "id": "vera-notebook",
+    "name": {
+      "ru": "Блокнот Веры",
+      "en": "Vera's notebook"
+    },
+    "type": "personal",
+    "chapter": "chapter-3",
+    "location": "mnemosyne-hall",
+    "icon": "notebook",
+    "body": {
+      "ru": "Бумажный блокнот, исписанный формулами и списками имён. Последняя страница — одно предложение: «Сигнал должен быть услышан, даже если нас уже нет».",
+      "en": "A paper notebook filled with formulas and lists of names. The last page holds one sentence: \"The signal must be heard, even when we are gone\"."
+    },
+    "journal": {
+      "ru": "Вера знала, что не вернётся. Она готовила не спасение, а сообщение.",
+      "en": "Vera knew she wouldn't return. She was preparing not a rescue, but a message."
+    }
+  }
+]

@@ -1,0 +1,304 @@
+[
+  {
+    "id": "power-routing",
+    "chapter": "chapter-1",
+    "mechanic": "rotate-grid",
+    "title": {
+      "ru": "Маршрутизация питания",
+      "en": "Power routing"
+    },
+    "brief": {
+      "ru": "Шина шлюза обесточена. Соедините источник с приёмником, вращая секции кабеля.",
+      "en": "The airlock bus is dead. Rotate the cable sections to connect source to sink."
+    },
+    "hint": {
+      "ru": "От источника: дважды на север, дважды на восток, дважды на юг, затем на восток.",
+      "en": "From the source: north twice, east twice, south twice, then east."
+    },
+    "config": {
+      "size": [
+        4,
+        3
+      ],
+      "source": [
+        0,
+        2
+      ],
+      "sink": [
+        3,
+        2
+      ],
+      "scramble": 1
+    }
+  },
+  {
+    "id": "airlock-code",
+    "chapter": "chapter-1",
+    "mechanic": "sequence-entry",
+    "title": {
+      "ru": "Код внутреннего шлюза",
+      "en": "Inner airlock code"
+    },
+    "brief": {
+      "ru": "Четыре цифры записаны в четырёх записях экипажа. Порядок — по номеру смены.",
+      "en": "Four digits are written across four crew logs, in shift order."
+    },
+    "hint": {
+      "ru": "Смена 1: два. Смена 2: девять. Смена 3: четыре. Смена 4: один.",
+      "en": "Shift 1: two. Shift 2: nine. Shift 3: four. Shift 4: one."
+    },
+    "config": {
+      "length": 4,
+      "answer": "2941"
+    }
+  },
+  {
+    "id": "echo-calibration",
+    "chapter": "chapter-1",
+    "mechanic": "sliders",
+    "title": {
+      "ru": "Калибровка эха",
+      "en": "Echo calibration"
+    },
+    "brief": {
+      "ru": "Три полосы приёмника сбиты. Совместите их с записанным эхом.",
+      "en": "The receiver's three bands drifted. Match them to the recorded echo."
+    },
+    "hint": {
+      "ru": "Низкая — 72, средняя — 38, высокая — 91.",
+      "en": "Low 72, mid 38, high 91."
+    },
+    "config": {
+      "bands": [
+        {
+          "label": {
+            "ru": "Низкая",
+            "en": "Low"
+          },
+          "target": 72,
+          "start": 41
+        },
+        {
+          "label": {
+            "ru": "Средняя",
+            "en": "Mid"
+          },
+          "target": 38,
+          "start": 80
+        },
+        {
+          "label": {
+            "ru": "Высокая",
+            "en": "High"
+          },
+          "target": 91,
+          "start": 55
+        }
+      ],
+      "tolerance": 3
+    }
+  },
+  {
+    "id": "light-spectrum",
+    "chapter": "chapter-2",
+    "mechanic": "light-mix",
+    "title": {
+      "ru": "Спектр роста",
+      "en": "Growth spectrum"
+    },
+    "brief": {
+      "ru": "Растения получают не тот свет. Соберите рецепт с карты роста.",
+      "en": "The rows are lit wrong. Rebuild the recipe from the growth chart."
+    },
+    "hint": {
+      "ru": "Красный 210, зелёный 236, синий 120.",
+      "en": "Red 210, green 236, blue 120."
+    },
+    "config": {
+      "channels": [
+        {
+          "key": "r",
+          "label": "R",
+          "target": 210,
+          "start": 90
+        },
+        {
+          "key": "g",
+          "label": "G",
+          "target": 236,
+          "start": 60
+        },
+        {
+          "key": "b",
+          "label": "B",
+          "target": 120,
+          "start": 200
+        }
+      ],
+      "tolerance": 12
+    }
+  },
+  {
+    "id": "irrigation-flow",
+    "chapter": "chapter-2",
+    "mechanic": "valve-network",
+    "title": {
+      "ru": "Сеть клапанов",
+      "en": "Valve network"
+    },
+    "brief": {
+      "ru": "Каждый клапан переключает соседей. Откройте все грядки одновременно.",
+      "en": "Each valve toggles its neighbours. Open every row at once."
+    },
+    "hint": {
+      "ru": "Диагональ слева-сверху направо-вниз.",
+      "en": "The diagonal from top-left to bottom-right."
+    },
+    "config": {
+      "size": 3,
+      "initial": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "id": "memory-weave",
+    "chapter": "chapter-2",
+    "mechanic": "sequence-match",
+    "title": {
+      "ru": "Плетение памяти",
+      "en": "Memory weave"
+    },
+    "brief": {
+      "ru": "Фрагмент воспоминания рассыпался. Повторите порядок символов.",
+      "en": "A memory fragment came apart. Repeat the order of symbols."
+    },
+    "hint": {
+      "ru": "Начните и закончите волной; развилка — четвёртая.",
+      "en": "Start and end with the wave; the fork is fourth."
+    },
+    "config": {
+      "symbols": [
+        {
+          "key": "wave",
+          "label": {
+            "ru": "Волна",
+            "en": "Wave"
+          }
+        },
+        {
+          "key": "ring",
+          "label": {
+            "ru": "Кольцо",
+            "en": "Ring"
+          }
+        },
+        {
+          "key": "fork",
+          "label": {
+            "ru": "Развилка",
+            "en": "Fork"
+          }
+        },
+        {
+          "key": "seed",
+          "label": {
+            "ru": "Семя",
+            "en": "Seed"
+          }
+        }
+      ],
+      "sequence": [
+        0,
+        3,
+        1,
+        2,
+        0
+      ],
+      "reveal_ms": 620,
+      "gap_ms": 260
+    }
+  },
+  {
+    "id": "array-alignment",
+    "chapter": "chapter-3",
+    "mechanic": "rotate-rings",
+    "title": {
+      "ru": "Выравнивание решётки",
+      "en": "Array alignment"
+    },
+    "brief": {
+      "ru": "Три кольца решётки разошлись. Совместите метки на общей оси.",
+      "en": "Three array rings drifted apart. Align the markers on the shared axis."
+    },
+    "hint": {
+      "ru": "От начальных меток: внутреннее — четыре шага вправо, среднее — четыре, внешнее — три.",
+      "en": "From the start marks: inner four steps right, middle four, outer three."
+    },
+    "config": {
+      "steps": 8,
+      "rings": [
+        {
+          "label": {
+            "ru": "Внутреннее",
+            "en": "Inner"
+          },
+          "target": 2,
+          "start": 6
+        },
+        {
+          "label": {
+            "ru": "Среднее",
+            "en": "Middle"
+          },
+          "target": 5,
+          "start": 1
+        },
+        {
+          "label": {
+            "ru": "Внешнее",
+            "en": "Outer"
+          },
+          "target": 6,
+          "start": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "resonance-sync",
+    "chapter": "chapter-3",
+    "mechanic": "timing",
+    "title": {
+      "ru": "Резонансная синхронизация",
+      "en": "Resonance sync"
+    },
+    "brief": {
+      "ru": "Удержите резонанс: нажимайте в момент, когда метка проходит через окно.",
+      "en": "Hold the resonance: press as the marker passes through the window."
+    },
+    "hint": {
+      "ru": "Три попадания подряд. Окно узкое, но прощает промах.",
+      "en": "Three hits in a row. The window is narrow but forgives a miss."
+    },
+    "config": {
+      "hits": 3,
+      "period": 1.7,
+      "window": 0.26
+    }
+  }
+]

@@ -1,0 +1,268 @@
+{
+  "id": "chapter-2",
+  "title": {
+    "ru": "Глава II — Гидропоника",
+    "en": "Chapter II — Hydroponics"
+  },
+  "subtitle": {
+    "ru": "Здесь всё ещё растёт.",
+    "en": "Things are still growing here."
+  },
+  "ambience": "amb_hydro",
+  "objective": {
+    "ru": "Восстановить свет и воду, собрать фрагменты памяти.",
+    "en": "Restore light and water, recover the memory fragments."
+  },
+  "palette": {
+    "sky": "#071410",
+    "fog": "#04100a",
+    "accent": "#8fe36a"
+  },
+  "spawn": {
+    "x": -26,
+    "y": 1.4
+  },
+  "camera": {
+    "height": 3.4,
+    "distance": 13
+  },
+  "rooms": [
+    {
+      "id": "hydro-atrium",
+      "x0": -30,
+      "x1": 2,
+      "kind": "atrium",
+      "accent": "#8fe36a",
+      "ceiling": 8
+    },
+    {
+      "id": "grow-rows",
+      "x0": 2,
+      "x1": 32,
+      "kind": "rows",
+      "accent": "#8fe36a",
+      "ceiling": 6
+    },
+    {
+      "id": "seed-vault",
+      "x0": 32,
+      "x1": 52,
+      "kind": "vault",
+      "accent": "#63d6c4",
+      "ceiling": 5
+    }
+  ],
+  "props": [
+    {
+      "module": "mod_hydro",
+      "x": -24,
+      "z": -1.6,
+      "rot": 0
+    },
+    {
+      "module": "mod_hydro",
+      "x": -19,
+      "z": -1.6,
+      "rot": 0
+    },
+    {
+      "module": "mod_crate",
+      "x": -12,
+      "z": -1.2,
+      "rot": 0.5
+    },
+    {
+      "module": "mod_hydro",
+      "x": 6,
+      "z": -1.7,
+      "rot": 0
+    },
+    {
+      "module": "mod_hydro",
+      "x": 11,
+      "z": -1.7,
+      "rot": 0
+    },
+    {
+      "module": "mod_hydro",
+      "x": 20,
+      "z": -1.7,
+      "rot": 0
+    },
+    {
+      "module": "mod_terminal",
+      "x": 24,
+      "z": -1.2,
+      "rot": 0
+    },
+    {
+      "module": "mod_crate",
+      "x": 38,
+      "z": -1.5,
+      "rot": 0.2
+    },
+    {
+      "module": "mod_glass",
+      "x": 46,
+      "z": -2.6,
+      "rot": 0
+    }
+  ],
+  "doors": [
+    {
+      "id": "door-grow",
+      "x": 2,
+      "requires": "light-spectrum",
+      "label": {
+        "ru": "Грядки",
+        "en": "Grow rows"
+      }
+    },
+    {
+      "id": "door-vault",
+      "x": 32,
+      "requires": "irrigation-flow",
+      "label": {
+        "ru": "Хранилище семян",
+        "en": "Seed vault"
+      }
+    },
+    {
+      "id": "door-core",
+      "x": 52,
+      "requires": "memory-weave",
+      "label": {
+        "ru": "Переход к ядру",
+        "en": "Core access"
+      }
+    }
+  ],
+  "interactables": [
+    {
+      "id": "term-06",
+      "type": "terminal",
+      "x": -24,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-06"
+    },
+    {
+      "id": "art-seed-case",
+      "type": "artifact",
+      "x": -18,
+      "y": 1.1,
+      "z": -0.8,
+      "artifact": "seed-case"
+    },
+    {
+      "id": "puzzle-spectrum",
+      "type": "puzzle",
+      "x": -8,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "light-spectrum"
+    },
+    {
+      "id": "echo-node-2",
+      "type": "echo_node",
+      "x": -2,
+      "y": 1,
+      "z": -0.5
+    },
+    {
+      "id": "term-07",
+      "type": "terminal",
+      "x": 6,
+      "y": 1.2,
+      "z": -0.7,
+      "log": "log-07"
+    },
+    {
+      "id": "art-hydro-key",
+      "type": "artifact",
+      "x": 13,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "hydro-key"
+    },
+    {
+      "id": "puzzle-valves",
+      "type": "puzzle",
+      "x": 22,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "irrigation-flow"
+    },
+    {
+      "id": "term-08",
+      "type": "terminal",
+      "x": 28,
+      "y": 1.2,
+      "z": -0.6,
+      "log": "log-08"
+    },
+    {
+      "id": "art-lin-medlog",
+      "type": "artifact",
+      "x": 35,
+      "y": 1.1,
+      "z": -0.8,
+      "artifact": "lin-medlog"
+    },
+    {
+      "id": "term-09",
+      "type": "terminal",
+      "x": 39,
+      "y": 1.2,
+      "z": -0.7,
+      "log": "log-09"
+    },
+    {
+      "id": "puzzle-weave",
+      "type": "puzzle",
+      "x": 44,
+      "y": 1.2,
+      "z": -1.2,
+      "puzzle": "memory-weave"
+    },
+    {
+      "id": "art-mnemosyne-shard",
+      "type": "artifact",
+      "x": 48,
+      "y": 1.1,
+      "z": -0.9,
+      "artifact": "mnemosyne-shard"
+    },
+    {
+      "id": "term-10",
+      "type": "terminal",
+      "x": 50,
+      "y": 1.2,
+      "z": -0.5,
+      "log": "log-10"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "hydro-note",
+      "x": -22,
+      "y": 1.4,
+      "text": {
+        "ru": "Влажность 71%. Аварийное освещение. Кто-то поливал грядки ещё недавно.",
+        "en": "Humidity 71%. Emergency lighting. Someone watered these rows recently."
+      },
+      "style": "note"
+    },
+    {
+      "id": "chapter-end",
+      "x": 51,
+      "y": 1.4,
+      "text": {
+        "ru": "Шлюз к ядру открыт. Сигнал стал громче.",
+        "en": "Core access open. The signal just got louder."
+      },
+      "style": "chapter",
+      "next": "chapter-3"
+    }
+  ]
+}

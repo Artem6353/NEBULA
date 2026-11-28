@@ -1,0 +1,72 @@
+﻿
+> nebula-web@0.9.0-rc1 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 47ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 579ms
+  Running TypeScript ...
+  Finished TypeScript in 1658ms ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/37) ...
+  Generating static pages using 5 workers (9/37)
+  Generating static pages using 5 workers (18/37)
+  Generating static pages using 5 workers (27/37)
+✓ Generating static pages using 5 workers (37/37) in 965ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /ru
+│ └ ● /en
+├   /[locale]/about
+│ ├ ● /ru/about
+│ └ ● /en/about
+├   /[locale]/artifacts
+│ ├ ● /ru/artifacts
+│ └ ● /en/artifacts
+├   /[locale]/chapters
+│ ├ ● /ru/chapters
+│ └ ● /en/chapters
+├   /[locale]/chapters/[slug]
+│ ├ ● /ru/chapters/docking-ring
+│ ├ ● /ru/chapters/hydroponics
+│ ├ ● /ru/chapters/signal-core
+│ └ ● [+3 more paths]
+├   /[locale]/characters
+│ ├ ● /ru/characters
+│ └ ● /en/characters
+├   /[locale]/community
+│ ├ ● /ru/community
+│ └ ● /en/community
+├   /[locale]/devlog
+│ ├ ● /ru/devlog
+│ └ ● /en/devlog
+├   /[locale]/downloads
+│ ├ ● /ru/downloads
+│ └ ● /en/downloads
+├   /[locale]/encyclopedia
+│ ├ ● /ru/encyclopedia
+│ └ ● /en/encyclopedia
+├   /[locale]/locations
+│ ├ ● /ru/locations
+│ └ ● /en/locations
+├   /[locale]/media
+│ ├ ● /ru/media
+│ └ ● /en/media
+├   /[locale]/privacy
+│ ├ ● /ru/privacy
+│ └ ● /en/privacy
+├   /[locale]/terms
+│ ├ ● /ru/terms
+│ └ ● /en/terms
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)

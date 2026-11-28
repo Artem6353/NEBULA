@@ -25,6 +25,8 @@ semantic versioning for the build metadata.
 - Dependency-free local API adapter with CORS, body cap, rate limit and moderation token.
 - 70 headless Godot checks, 66 Playwright tests and 18 backend tests.
 - Windows x64 executable and ZIP with embedded PCK.
+- `game/run.ps1`, `tools/test-game.mjs` and `tools/backup_verify.py` for launch, headless QA and
+  versioned backup/restore.
 - Documentation set, skill/MCP ledgers, asset attribution, QA summary and final report.
 
 ### Changed
@@ -63,7 +65,8 @@ semantic versioning for the build metadata.
 - RLS tested in PGlite, not a hosted Supabase project.
 - Community/newsletter are not wired to the static site; newsletter has no unsubscribe flow.
 - Site and backend are not deployed; the download link is intentionally disabled.
-- Godot exits with code 1 after a passing run because of shutdown leak diagnostics.
+- Godot may print shutdown leak diagnostics (4 ObjectDB instances / 2 resources); the test wrapper
+  bases pass/fail on the suite result, not on engine cleanup status.
 
 ## Unreleased
 

@@ -60,8 +60,9 @@
 ## 5. Known warnings and gaps
 
 - Godot prints `4 ObjectDB instances leaked` and `2 resources still in use` at exit; a direct run
-  returned 0 once, the wrapper run did not. This is a shutdown leak diagnostic, not a failed check.
-  It should be cleaned before a long-running release.
+  returned 0 once, and the wrapper maps `RESULT: PASS` to exit 0 while preserving the warning. This
+  is a shutdown leak diagnostic, not a failed check. It should be cleaned before a long-running
+  release.
 - The exported EXE smoke run also prints `2 ObjectDB instances leaked` / `1 resource still in use`.
 - No external playtest, timed 60–120 minute run, screen-reader session, low-end GPU profiling,
   Linux/macOS launch or real Supabase staging run.
